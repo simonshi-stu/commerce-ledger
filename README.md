@@ -61,14 +61,24 @@ stateDiagram-v2
 
 ## 本地运行（Windows PowerShell，Python 3.10+）
 
-在本项目目录打开终端。首次克隆或换机器时执行：
+在资源管理器中打开项目目录，在地址栏输入 `powershell` 后回车。每次打开新终端，先执行下面的设置，让安装缓存、演示和测试临时文件留在项目所在磁盘：
+
+~~~powershell
+New-Item -ItemType Directory -Force .test-tmp\tmp,.test-tmp\pip-cache | Out-Null
+$env:TEMP = (Resolve-Path .test-tmp\tmp).Path
+$env:TMP = $env:TEMP
+$env:PIP_CACHE_DIR = (Resolve-Path .test-tmp\pip-cache).Path
+~~~
+
+首次克隆或换机器时才创建环境、安装锁定依赖；已有 `.venv` 时直接使用，不要重复覆盖：
 
 ~~~powershell
 py -3.10 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install --index-url https://pypi.org/simple --only-binary=:all: -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
 ~~~
 
-如果 py 不可用，把它换成实际 python.exe 路径。本次验证使用 Python 3.10.4；运行时请使用本机解释器或项目 .venv 中的 python.exe。
+如果 py 不可用，使用 `& "实际的 python.exe 完整路径" -m venv .venv`。本次验证使用 Python 3.10.4；新建环境的依赖位于项目 `.venv`，不依赖其他项目的虚拟环境，但仍使用已安装的基础 Python。Python 3.10 已结束官方支持，此环境是复现实验，不是生产推荐配置。
 
 无需激活环境，不受 PowerShell 脚本执行策略影响：
 
