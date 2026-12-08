@@ -67,6 +67,7 @@ stateDiagram-v2
 New-Item -ItemType Directory -Force .test-tmp\tmp,.test-tmp\pip-cache | Out-Null
 $env:TEMP = (Resolve-Path .test-tmp\tmp).Path
 $env:TMP = $env:TEMP
+$env:TMPDIR = $env:TEMP
 $env:PIP_CACHE_DIR = (Resolve-Path .test-tmp\pip-cache).Path
 ~~~
 
@@ -79,6 +80,10 @@ py -3.10 -m venv .venv
 ~~~
 
 如果 py 不可用，使用 `& "实际的 python.exe 完整路径" -m venv .venv`。本次验证使用 Python 3.10.4；新建环境的依赖位于项目 `.venv`，不依赖其他项目的虚拟环境，但仍使用已安装的基础 Python。Python 3.10 已结束官方支持，此环境是复现实验，不是生产推荐配置。
+
+兼容性验收范围：当前仅在 Windows 64 位、Python 3.10.4、SQLite 3.37.2 和 requirements.txt 的 25 个锁定依赖上通过完整测试；Python 3.11 及以上、其他操作系统尚未做完整验收。版本下限或依赖元数据允许安装，不等于所有组合已经测试。
+
+当前 Starlette 1.7.0 的 TestClient 在缺少 httpx2 时回退到已锁定的 httpx 0.28.1，并发出弃用告警。已有测试仍通过；没有通过隐藏告警、伪装模块或修改第三方源码解决它。消除告警需要单独审阅依赖迁移并重新验收，不能直接安装一个未锁定版本。
 
 无需激活环境，不受 PowerShell 脚本执行策略影响：
 

@@ -1,0 +1,26 @@
+﻿{
+    "session_id":  "ses_e41019bf9ffe8VVPjI1IAFbU8R",
+    "title":  "Sales SQLite与PG接续",
+    "cwd":  "E:\\Projects\\commerce-ledger",
+    "authorized_write_paths":  [
+                                   "E:\\Projects\\commerce-ledger",
+                                   "E:\\Projects\\commerce-ledger-postgres"
+                               ],
+    "actual_model":  "openai/gpt-5.6-luna",
+    "role":  "newly authorized Sales owner; does not impersonate historical owner",
+    "first_task":  "接管Sales SQLite与独立PG：先核指令/状态，保全，清点版本，再实施一个最小不依赖云包的真实改动并验证",
+    "first_tool_command":  "Get-Date UTC; Get-Location; git rev-parse --show-toplevel; git status --short --branch",
+    "first_tool_utc":  "2026-11-09T06:36:19.2940001Z",
+    "applicable_instructions":  [
+                                    "E:\\Projects\\AGENTS.md",
+                                    "E:\\Projects\\projects_leader\\research\\U100-NEW-OWNERS-20261109\\contract.md"
+                                ],
+    "constraints":  [
+                        "不新建会话/开发线/子代理",
+                        "不reset/clean/覆盖dirty/强推/commit/push/上传/生产发布",
+                        "不重应用PR head 2e48f9f69f399879034f5268aa465db56aec2c80",
+                        "不下载或重试未到云包",
+                        "新产物/tmp/cache仅E盘"
+                    ],
+    "recorded_utc":  "2026-11-09T06:37:03.6119547Z"
+}

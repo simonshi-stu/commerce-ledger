@@ -1,0 +1,5961 @@
+{
+  "environment": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.10.4 (tags/v3.10.4:9d38120, Mar 23 2022, 23:13:41) [MSC v.1929 64 bit (AMD64)]",
+    "sqlite": "3.37.2",
+    "cpu_logical": 16,
+    "journal": "WAL",
+    "busy_timeout_ms": 5000
+  },
+  "method": "Direct service-layer calls, independent SQLite connections, synchronized thread barrier; not HTTP/TCP or real users",
+  "code_sha256": {
+    "app/db.py": "853292de5967c9dc7a54638ac61358121cd3be794e9d0b9576ab95d0116e5bb5",
+    "app/service.py": "b94687fc7089a4eb554171306f88f9caffabda532023ed992c21185d716caf3f",
+    "app/schema.sql": "aac6fb6a899eebada967dafac27560f24ba7e451f6b9d076b08ac550bf566373"
+  },
+  "results": [
+    {
+      "case": "n50_stock1_repeat1",
+      "concurrent_threads": 50,
+      "initial_stock": 1,
+      "quantity_per_request": 1,
+      "counts": {
+        "INSUFFICIENT_STOCK": 49,
+        "created": 1
+      },
+      "remaining_stock": 0,
+      "orders": 1,
+      "distinct_order_keys": 1,
+      "sale_movements": 1,
+      "sale_delta": -1,
+      "ledger_balance": 0,
+      "oversold_units": 0,
+      "duplicate_order_keys": 0,
+      "integrity": {
+        "healthy": true,
+        "products_checked": 1,
+        "orders_checked": 1,
+        "stock_mismatch_count": 0,
+        "order_mismatch_count": 0,
+        "stock_mismatches": [],
+        "order_mismatches": [],
+        "truncated": false
+      },
+      "requests": [
+        {
+          "i": 0,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2489.528
+        },
+        {
+          "i": 1,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2591.447
+        },
+        {
+          "i": 2,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 239.744
+        },
+        {
+          "i": 3,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 140.198
+        },
+        {
+          "i": 4,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 185.379
+        },
+        {
+          "i": 5,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 415.888
+        },
+        {
+          "i": 6,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1353.94
+        },
+        {
+          "i": 7,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 32.513
+        },
+        {
+          "i": 8,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2184.116
+        },
+        {
+          "i": 9,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 292.724
+        },
+        {
+          "i": 10,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 17.289
+        },
+        {
+          "i": 11,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 87.122
+        },
+        {
+          "i": 12,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 21.119
+        },
+        {
+          "i": 13,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2286.647
+        },
+        {
+          "i": 14,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2080.087
+        },
+        {
+          "i": 15,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 310.047
+        },
+        {
+          "i": 16,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 171.183
+        },
+        {
+          "i": 17,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1666.753
+        },
+        {
+          "i": 18,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1972.167
+        },
+        {
+          "i": 19,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 619.59
+        },
+        {
+          "i": 20,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2697.779
+        },
+        {
+          "i": 21,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 201.184
+        },
+        {
+          "i": 22,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1770.988
+        },
+        {
+          "i": 23,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 97.974
+        },
+        {
+          "i": 24,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 73.316
+        },
+        {
+          "i": 25,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 516.31
+        },
+        {
+          "i": 26,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2389.138
+        },
+        {
+          "i": 27,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 23.977
+        },
+        {
+          "i": 28,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 13.128
+        },
+        {
+          "i": 29,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 152.338
+        },
+        {
+          "i": 30,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 121.778
+        },
+        {
+          "i": 31,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1561.142
+        },
+        {
+          "i": 32,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3011.975
+        },
+        {
+          "i": 33,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 40.389
+        },
+        {
+          "i": 34,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1030.084
+        },
+        {
+          "i": 35,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 719.867
+        },
+        {
+          "i": 36,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 58.227
+        },
+        {
+          "i": 37,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 392.365
+        },
+        {
+          "i": 38,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1240.634
+        },
+        {
+          "i": 39,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1137.737
+        },
+        {
+          "i": 40,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 52.662
+        },
+        {
+          "i": 41,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 822.832
+        },
+        {
+          "i": 42,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 251.897
+        },
+        {
+          "i": 43,
+          "outcome": "created",
+          "order_id": "d2b3e805e7fa494186be147e2b647400",
+          "elapsed_ms": 7.285
+        },
+        {
+          "i": 44,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 925.886
+        },
+        {
+          "i": 45,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2799.915
+        },
+        {
+          "i": 46,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1869.917
+        },
+        {
+          "i": 47,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1458.584
+        },
+        {
+          "i": 48,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 34.38
+        },
+        {
+          "i": 49,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2913.836
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "case": "n50_stock1_repeat2",
+      "concurrent_threads": 50,
+      "initial_stock": 1,
+      "quantity_per_request": 1,
+      "counts": {
+        "INSUFFICIENT_STOCK": 49,
+        "created": 1
+      },
+      "remaining_stock": 0,
+      "orders": 1,
+      "distinct_order_keys": 1,
+      "sale_movements": 1,
+      "sale_delta": -1,
+      "ledger_balance": 0,
+      "oversold_units": 0,
+      "duplicate_order_keys": 0,
+      "integrity": {
+        "healthy": true,
+        "products_checked": 1,
+        "orders_checked": 1,
+        "stock_mismatch_count": 0,
+        "order_mismatch_count": 0,
+        "stock_mismatches": [],
+        "order_mismatches": [],
+        "truncated": false
+      },
+      "requests": [
+        {
+          "i": 0,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1330.722
+        },
+        {
+          "i": 1,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1535.853
+        },
+        {
+          "i": 2,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2483.196
+        },
+        {
+          "i": 3,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 499.621
+        },
+        {
+          "i": 4,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 238.512
+        },
+        {
+          "i": 5,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1851.002
+        },
+        {
+          "i": 6,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1741.949
+        },
+        {
+          "i": 7,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 184.289
+        },
+        {
+          "i": 8,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 292.672
+        },
+        {
+          "i": 9,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1953.724
+        },
+        {
+          "i": 10,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 898.657
+        },
+        {
+          "i": 11,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 395.813
+        },
+        {
+          "i": 12,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1019.105
+        },
+        {
+          "i": 13,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2268.924
+        },
+        {
+          "i": 14,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 122.416
+        },
+        {
+          "i": 15,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 713.232
+        },
+        {
+          "i": 16,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1637.663
+        },
+        {
+          "i": 17,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2056.078
+        },
+        {
+          "i": 18,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 600.958
+        },
+        {
+          "i": 19,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 49.664
+        },
+        {
+          "i": 20,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1431.64
+        },
+        {
+          "i": 21,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 588.683
+        },
+        {
+          "i": 22,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 915.347
+        },
+        {
+          "i": 23,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1121.376
+        },
+        {
+          "i": 24,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 812.551
+        },
+        {
+          "i": 25,
+          "outcome": "created",
+          "order_id": "96749519c72f488a87af37d2c9c695e0",
+          "elapsed_ms": 18.461
+        },
+        {
+          "i": 26,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 142.912
+        },
+        {
+          "i": 27,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1221.058
+        },
+        {
+          "i": 28,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1224.195
+        },
+        {
+          "i": 29,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 66.959
+        },
+        {
+          "i": 30,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 36.433
+        },
+        {
+          "i": 31,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 150.668
+        },
+        {
+          "i": 32,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2162.938
+        },
+        {
+          "i": 33,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2369.212
+        },
+        {
+          "i": 34,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 999.648
+        },
+        {
+          "i": 35,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 90.828
+        },
+        {
+          "i": 36,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 280.45
+        },
+        {
+          "i": 37,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 83.136
+        },
+        {
+          "i": 38,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 793.014
+        },
+        {
+          "i": 39,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 228.668
+        },
+        {
+          "i": 40,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 380.087
+        },
+        {
+          "i": 41,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 112.34
+        },
+        {
+          "i": 42,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 173.943
+        },
+        {
+          "i": 43,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 28.964
+        },
+        {
+          "i": 44,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 687.719
+        },
+        {
+          "i": 45,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 483.132
+        },
+        {
+          "i": 46,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 22.188
+        },
+        {
+          "i": 47,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 58.641
+        },
+        {
+          "i": 48,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 39.686
+        },
+        {
+          "i": 49,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 35.297
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "case": "n50_stock1_repeat3",
+      "concurrent_threads": 50,
+      "initial_stock": 1,
+      "quantity_per_request": 1,
+      "counts": {
+        "INSUFFICIENT_STOCK": 49,
+        "created": 1
+      },
+      "remaining_stock": 0,
+      "orders": 1,
+      "distinct_order_keys": 1,
+      "sale_movements": 1,
+      "sale_delta": -1,
+      "ledger_balance": 0,
+      "oversold_units": 0,
+      "duplicate_order_keys": 0,
+      "integrity": {
+        "healthy": true,
+        "products_checked": 1,
+        "orders_checked": 1,
+        "stock_mismatch_count": 0,
+        "order_mismatch_count": 0,
+        "stock_mismatches": [],
+        "order_mismatches": [],
+        "truncated": false
+      },
+      "requests": [
+        {
+          "i": 0,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1644.939
+        },
+        {
+          "i": 1,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 608.153
+        },
+        {
+          "i": 2,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 814.599
+        },
+        {
+          "i": 3,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3510.953
+        },
+        {
+          "i": 4,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 123.249
+        },
+        {
+          "i": 5,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1020.099
+        },
+        {
+          "i": 6,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3407.931
+        },
+        {
+          "i": 7,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 395.245
+        },
+        {
+          "i": 8,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 504.681
+        },
+        {
+          "i": 9,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 25.885
+        },
+        {
+          "i": 10,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 237.382
+        },
+        {
+          "i": 11,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 67.532
+        },
+        {
+          "i": 12,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2891.588
+        },
+        {
+          "i": 13,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 152.092
+        },
+        {
+          "i": 14,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1753.833
+        },
+        {
+          "i": 15,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2685.785
+        },
+        {
+          "i": 16,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 37.267
+        },
+        {
+          "i": 17,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 182.012
+        },
+        {
+          "i": 18,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2266.478
+        },
+        {
+          "i": 19,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1224.175
+        },
+        {
+          "i": 20,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 60.512
+        },
+        {
+          "i": 21,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3302.76
+        },
+        {
+          "i": 22,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 39.352
+        },
+        {
+          "i": 23,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2162.982
+        },
+        {
+          "i": 24,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3823.626
+        },
+        {
+          "i": 25,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3611.45
+        },
+        {
+          "i": 26,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 81.25
+        },
+        {
+          "i": 27,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1956.913
+        },
+        {
+          "i": 28,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1120.44
+        },
+        {
+          "i": 29,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 89.953
+        },
+        {
+          "i": 30,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 913.638
+        },
+        {
+          "i": 31,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 708.111
+        },
+        {
+          "i": 32,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 28.435
+        },
+        {
+          "i": 33,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2059.305
+        },
+        {
+          "i": 34,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3719.791
+        },
+        {
+          "i": 35,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2368.091
+        },
+        {
+          "i": 36,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1434.276
+        },
+        {
+          "i": 37,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3933.853
+        },
+        {
+          "i": 38,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2471.018
+        },
+        {
+          "i": 39,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1536.892
+        },
+        {
+          "i": 40,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2579.419
+        },
+        {
+          "i": 41,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2991.26
+        },
+        {
+          "i": 42,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1852.296
+        },
+        {
+          "i": 43,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 45.275
+        },
+        {
+          "i": 44,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3095.428
+        },
+        {
+          "i": 45,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1324.756
+        },
+        {
+          "i": 46,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2784.808
+        },
+        {
+          "i": 47,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 286.908
+        },
+        {
+          "i": 48,
+          "outcome": "created",
+          "order_id": "fc978bf4499a4b189b84dc95ab153a63",
+          "elapsed_ms": 15.777
+        },
+        {
+          "i": 49,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3202.387
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "case": "n50_stock10_repeat1",
+      "concurrent_threads": 50,
+      "initial_stock": 10,
+      "quantity_per_request": 1,
+      "counts": {
+        "INSUFFICIENT_STOCK": 40,
+        "created": 10
+      },
+      "remaining_stock": 0,
+      "orders": 10,
+      "distinct_order_keys": 10,
+      "sale_movements": 10,
+      "sale_delta": -10,
+      "ledger_balance": 0,
+      "oversold_units": 0,
+      "duplicate_order_keys": 0,
+      "integrity": {
+        "healthy": true,
+        "products_checked": 1,
+        "orders_checked": 10,
+        "stock_mismatch_count": 0,
+        "order_mismatch_count": 0,
+        "stock_mismatches": [],
+        "order_mismatches": [],
+        "truncated": false
+      },
+      "requests": [
+        {
+          "i": 0,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2686.447
+        },
+        {
+          "i": 1,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1650.295
+        },
+        {
+          "i": 2,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3625.556
+        },
+        {
+          "i": 3,
+          "outcome": "created",
+          "order_id": "f17fc12d82604d378c7bb1424f9edd85",
+          "elapsed_ms": 57.052
+        },
+        {
+          "i": 4,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 298.19
+        },
+        {
+          "i": 5,
+          "outcome": "created",
+          "order_id": "b1f8e9c542c44085aa415034c79d119a",
+          "elapsed_ms": 63.033
+        },
+        {
+          "i": 6,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 510.282
+        },
+        {
+          "i": 7,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 127.825
+        },
+        {
+          "i": 8,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2061.277
+        },
+        {
+          "i": 9,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2376.189
+        },
+        {
+          "i": 10,
+          "outcome": "created",
+          "order_id": "a02ff5cbe1d04391a7078042a3953f93",
+          "elapsed_ms": 31.941
+        },
+        {
+          "i": 11,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1752.622
+        },
+        {
+          "i": 12,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1854.838
+        },
+        {
+          "i": 13,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3832.674
+        },
+        {
+          "i": 14,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3726.953
+        },
+        {
+          "i": 15,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2890.403
+        },
+        {
+          "i": 16,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2478.743
+        },
+        {
+          "i": 17,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2271.995
+        },
+        {
+          "i": 18,
+          "outcome": "created",
+          "order_id": "b06851ae9e434e2b9ff5c2099bc73e28",
+          "elapsed_ms": 42.353
+        },
+        {
+          "i": 19,
+          "outcome": "created",
+          "order_id": "c8119711e2284037a1fa57403c2f09e1",
+          "elapsed_ms": 37.011
+        },
+        {
+          "i": 20,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 920.993
+        },
+        {
+          "i": 21,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3306.065
+        },
+        {
+          "i": 22,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 157.021
+        },
+        {
+          "i": 23,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1126.246
+        },
+        {
+          "i": 24,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2786.75
+        },
+        {
+          "i": 25,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3417.684
+        },
+        {
+          "i": 26,
+          "outcome": "created",
+          "order_id": "a0f66698e9b0480a830023ae2fd980af",
+          "elapsed_ms": 18.176
+        },
+        {
+          "i": 27,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 188.311
+        },
+        {
+          "i": 28,
+          "outcome": "created",
+          "order_id": "92fa19381c074ce5940fe83df84fa5c0",
+          "elapsed_ms": 78.234
+        },
+        {
+          "i": 29,
+          "outcome": "created",
+          "order_id": "82b075efe0174cd88379e11acb0f80e6",
+          "elapsed_ms": 71.551
+        },
+        {
+          "i": 30,
+          "outcome": "created",
+          "order_id": "405d2a0aaba24b7c9ea29985c088cd18",
+          "elapsed_ms": 66.485
+        },
+        {
+          "i": 31,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 397.987
+        },
+        {
+          "i": 32,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2997.933
+        },
+        {
+          "i": 33,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2167.413
+        },
+        {
+          "i": 34,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3204.359
+        },
+        {
+          "i": 35,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 713.354
+        },
+        {
+          "i": 36,
+          "outcome": "created",
+          "order_id": "3eab4afc09e445de8ff2ee9cdb2dac45",
+          "elapsed_ms": 47.208
+        },
+        {
+          "i": 37,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3100.436
+        },
+        {
+          "i": 38,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2580.002
+        },
+        {
+          "i": 39,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 240.142
+        },
+        {
+          "i": 40,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 815.874
+        },
+        {
+          "i": 41,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1955.375
+        },
+        {
+          "i": 42,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1537.118
+        },
+        {
+          "i": 43,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3518.723
+        },
+        {
+          "i": 44,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1227.565
+        },
+        {
+          "i": 45,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1330.171
+        },
+        {
+          "i": 46,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1021.689
+        },
+        {
+          "i": 47,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 94.12
+        },
+        {
+          "i": 48,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 608.814
+        },
+        {
+          "i": 49,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1437.64
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "case": "n50_stock10_repeat2",
+      "concurrent_threads": 50,
+      "initial_stock": 10,
+      "quantity_per_request": 1,
+      "counts": {
+        "INSUFFICIENT_STOCK": 40,
+        "created": 10
+      },
+      "remaining_stock": 0,
+      "orders": 10,
+      "distinct_order_keys": 10,
+      "sale_movements": 10,
+      "sale_delta": -10,
+      "ledger_balance": 0,
+      "oversold_units": 0,
+      "duplicate_order_keys": 0,
+      "integrity": {
+        "healthy": true,
+        "products_checked": 1,
+        "orders_checked": 10,
+        "stock_mismatch_count": 0,
+        "order_mismatch_count": 0,
+        "stock_mismatches": [],
+        "order_mismatches": [],
+        "truncated": false
+      },
+      "requests": [
+        {
+          "i": 0,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2579.413
+        },
+        {
+          "i": 1,
+          "outcome": "created",
+          "order_id": "8cab34e2dd4a41669461c76a1e3135c3",
+          "elapsed_ms": 23.0
+        },
+        {
+          "i": 2,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2785.298
+        },
+        {
+          "i": 3,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 396.988
+        },
+        {
+          "i": 4,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 810.15
+        },
+        {
+          "i": 5,
+          "outcome": "created",
+          "order_id": "99a533b86e394a318dbcc824063937a0",
+          "elapsed_ms": 28.379
+        },
+        {
+          "i": 6,
+          "outcome": "created",
+          "order_id": "e986e1dd03214c4e8327e02af0b815e9",
+          "elapsed_ms": 21.138
+        },
+        {
+          "i": 7,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 603.054
+        },
+        {
+          "i": 8,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 184.361
+        },
+        {
+          "i": 9,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1330.35
+        },
+        {
+          "i": 10,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1014.963
+        },
+        {
+          "i": 11,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1542.022
+        },
+        {
+          "i": 12,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 238.921
+        },
+        {
+          "i": 13,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 705.848
+        },
+        {
+          "i": 14,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 75.013
+        },
+        {
+          "i": 15,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 293.38
+        },
+        {
+          "i": 16,
+          "outcome": "created",
+          "order_id": "6735fd9239b94c78912f87cc913f8a65",
+          "elapsed_ms": 35.181
+        },
+        {
+          "i": 17,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1438.035
+        },
+        {
+          "i": 18,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3092.856
+        },
+        {
+          "i": 19,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 77.463
+        },
+        {
+          "i": 20,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3306.785
+        },
+        {
+          "i": 21,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 910.117
+        },
+        {
+          "i": 22,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 153.724
+        },
+        {
+          "i": 23,
+          "outcome": "created",
+          "order_id": "27dfaa30a44a4733afdbd3446e39ba30",
+          "elapsed_ms": 44.928
+        },
+        {
+          "i": 24,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 122.562
+        },
+        {
+          "i": 25,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1643.775
+        },
+        {
+          "i": 26,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2370.446
+        },
+        {
+          "i": 27,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 152.378
+        },
+        {
+          "i": 28,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2676.841
+        },
+        {
+          "i": 29,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1846.754
+        },
+        {
+          "i": 30,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2164.626
+        },
+        {
+          "i": 31,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2986.125
+        },
+        {
+          "i": 32,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2266.767
+        },
+        {
+          "i": 33,
+          "outcome": "created",
+          "order_id": "3705010890bf47c9aff26e644452074a",
+          "elapsed_ms": 62.352
+        },
+        {
+          "i": 34,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2060.596
+        },
+        {
+          "i": 35,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1957.91
+        },
+        {
+          "i": 36,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 90.69
+        },
+        {
+          "i": 37,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 496.616
+        },
+        {
+          "i": 38,
+          "outcome": "created",
+          "order_id": "05998ac9714347e692c99e66d1eeb9d6",
+          "elapsed_ms": 38.294
+        },
+        {
+          "i": 39,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2884.483
+        },
+        {
+          "i": 40,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2472.602
+        },
+        {
+          "i": 41,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1744.898
+        },
+        {
+          "i": 42,
+          "outcome": "created",
+          "order_id": "5dfa22532eeb4d6d8b06d8551a631ad0",
+          "elapsed_ms": 54.781
+        },
+        {
+          "i": 43,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 95.944
+        },
+        {
+          "i": 44,
+          "outcome": "created",
+          "order_id": "0b61914fd7fb46bb90a10df64e37ed50",
+          "elapsed_ms": 49.252
+        },
+        {
+          "i": 45,
+          "outcome": "created",
+          "order_id": "824660b8f18e4634948ec08152abbc82",
+          "elapsed_ms": 67.022
+        },
+        {
+          "i": 46,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 125.721
+        },
+        {
+          "i": 47,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3193.196
+        },
+        {
+          "i": 48,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1223.122
+        },
+        {
+          "i": 49,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1125.538
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "case": "n50_stock10_repeat3",
+      "concurrent_threads": 50,
+      "initial_stock": 10,
+      "quantity_per_request": 1,
+      "counts": {
+        "created": 10,
+        "INSUFFICIENT_STOCK": 40
+      },
+      "remaining_stock": 0,
+      "orders": 10,
+      "distinct_order_keys": 10,
+      "sale_movements": 10,
+      "sale_delta": -10,
+      "ledger_balance": 0,
+      "oversold_units": 0,
+      "duplicate_order_keys": 0,
+      "integrity": {
+        "healthy": true,
+        "products_checked": 1,
+        "orders_checked": 10,
+        "stock_mismatch_count": 0,
+        "order_mismatch_count": 0,
+        "stock_mismatches": [],
+        "order_mismatches": [],
+        "truncated": false
+      },
+      "requests": [
+        {
+          "i": 0,
+          "outcome": "created",
+          "order_id": "aeb7eea4e3204193946a90809da89005",
+          "elapsed_ms": 24.075
+        },
+        {
+          "i": 1,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 609.32
+        },
+        {
+          "i": 2,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 131.095
+        },
+        {
+          "i": 3,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 173.462
+        },
+        {
+          "i": 4,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 184.743
+        },
+        {
+          "i": 5,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 87.953
+        },
+        {
+          "i": 6,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 712.403
+        },
+        {
+          "i": 7,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1663.499
+        },
+        {
+          "i": 8,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 833.682
+        },
+        {
+          "i": 9,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 137.616
+        },
+        {
+          "i": 10,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 318.309
+        },
+        {
+          "i": 11,
+          "outcome": "created",
+          "order_id": "24a3681394134edca3cb72b7c5a3b180",
+          "elapsed_ms": 52.71
+        },
+        {
+          "i": 12,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 918.147
+        },
+        {
+          "i": 13,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1765.827
+        },
+        {
+          "i": 14,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 244.438
+        },
+        {
+          "i": 15,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 202.639
+        },
+        {
+          "i": 16,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1147.256
+        },
+        {
+          "i": 17,
+          "outcome": "created",
+          "order_id": "64122e1cf1ae49df8005f1b87b63b692",
+          "elapsed_ms": 69.702
+        },
+        {
+          "i": 18,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 420.667
+        },
+        {
+          "i": 19,
+          "outcome": "created",
+          "order_id": "5c3fed0b799b49d08f377b845aee18dc",
+          "elapsed_ms": 44.736
+        },
+        {
+          "i": 20,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 813.896
+        },
+        {
+          "i": 21,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1020.184
+        },
+        {
+          "i": 22,
+          "outcome": "created",
+          "order_id": "1582ef24cd38428fa63e2ff49a20f29d",
+          "elapsed_ms": 70.814
+        },
+        {
+          "i": 23,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 189.259
+        },
+        {
+          "i": 24,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1558.647
+        },
+        {
+          "i": 25,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 149.724
+        },
+        {
+          "i": 26,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 101.613
+        },
+        {
+          "i": 27,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 156.248
+        },
+        {
+          "i": 28,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 95.189
+        },
+        {
+          "i": 29,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 940.579
+        },
+        {
+          "i": 30,
+          "outcome": "created",
+          "order_id": "affad245657044c39f6ce97bb20801d4",
+          "elapsed_ms": 57.274
+        },
+        {
+          "i": 31,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1352.511
+        },
+        {
+          "i": 32,
+          "outcome": "created",
+          "order_id": "86f9120424fc4dd995fa9adde2c54abe",
+          "elapsed_ms": 62.222
+        },
+        {
+          "i": 33,
+          "outcome": "created",
+          "order_id": "e59f02c83045407f9a01059d563b1c15",
+          "elapsed_ms": 38.346
+        },
+        {
+          "i": 34,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 400.11
+        },
+        {
+          "i": 35,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 260.8
+        },
+        {
+          "i": 36,
+          "outcome": "created",
+          "order_id": "889b03688a19403486c655f40f088577",
+          "elapsed_ms": 31.854
+        },
+        {
+          "i": 37,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 624.184
+        },
+        {
+          "i": 38,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1248.215
+        },
+        {
+          "i": 39,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1042.354
+        },
+        {
+          "i": 40,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1454.793
+        },
+        {
+          "i": 41,
+          "outcome": "created",
+          "order_id": "ad77b0f3caf54bb0ad9e2edc6876d4d5",
+          "elapsed_ms": 16.908
+        },
+        {
+          "i": 42,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1874.122
+        },
+        {
+          "i": 43,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 520.608
+        },
+        {
+          "i": 44,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 121.33
+        },
+        {
+          "i": 45,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 501.997
+        },
+        {
+          "i": 46,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 296.597
+        },
+        {
+          "i": 47,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 90.14
+        },
+        {
+          "i": 48,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 77.896
+        },
+        {
+          "i": 49,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 732.129
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "case": "n100_stock1_repeat1",
+      "concurrent_threads": 100,
+      "initial_stock": 1,
+      "quantity_per_request": 1,
+      "counts": {
+        "INSUFFICIENT_STOCK": 73,
+        "unexpected_error": 26,
+        "created": 1
+      },
+      "remaining_stock": 0,
+      "orders": 1,
+      "distinct_order_keys": 1,
+      "sale_movements": 1,
+      "sale_delta": -1,
+      "ledger_balance": 0,
+      "oversold_units": 0,
+      "duplicate_order_keys": 0,
+      "integrity": {
+        "healthy": true,
+        "products_checked": 1,
+        "orders_checked": 1,
+        "stock_mismatch_count": 0,
+        "order_mismatch_count": 0,
+        "stock_mismatches": [],
+        "order_mismatches": [],
+        "truncated": false
+      },
+      "requests": [
+        {
+          "i": 0,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 34.999
+        },
+        {
+          "i": 1,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 600.313
+        },
+        {
+          "i": 2,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 928.524
+        },
+        {
+          "i": 3,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 394.559
+        },
+        {
+          "i": 4,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5229.094
+        },
+        {
+          "i": 5,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 5151.728
+        },
+        {
+          "i": 6,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5227.112
+        },
+        {
+          "i": 7,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 254.756
+        },
+        {
+          "i": 8,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 41.481
+        },
+        {
+          "i": 9,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5224.938
+        },
+        {
+          "i": 10,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 151.772
+        },
+        {
+          "i": 11,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4839.881
+        },
+        {
+          "i": 12,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 701.824
+        },
+        {
+          "i": 13,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 29.065
+        },
+        {
+          "i": 14,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 83.938
+        },
+        {
+          "i": 15,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2574.041
+        },
+        {
+          "i": 16,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 53.28
+        },
+        {
+          "i": 17,
+          "outcome": "created",
+          "order_id": "3688bb4068ae42d7a5ce93e3e50b87ba",
+          "elapsed_ms": 22.985
+        },
+        {
+          "i": 18,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1646.507
+        },
+        {
+          "i": 19,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5220.66
+        },
+        {
+          "i": 20,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5223.705
+        },
+        {
+          "i": 21,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5223.673
+        },
+        {
+          "i": 22,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1951.58
+        },
+        {
+          "i": 23,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4627.642
+        },
+        {
+          "i": 24,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1131.327
+        },
+        {
+          "i": 25,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2986.522
+        },
+        {
+          "i": 26,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2779.559
+        },
+        {
+          "i": 27,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5224.318
+        },
+        {
+          "i": 28,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 5234.819
+        },
+        {
+          "i": 29,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1542.701
+        },
+        {
+          "i": 30,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 106.205
+        },
+        {
+          "i": 31,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 821.207
+        },
+        {
+          "i": 32,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5222.946
+        },
+        {
+          "i": 33,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 63.508
+        },
+        {
+          "i": 34,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 305.559
+        },
+        {
+          "i": 35,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 512.093
+        },
+        {
+          "i": 36,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 493.415
+        },
+        {
+          "i": 37,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5220.771
+        },
+        {
+          "i": 38,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5224.138
+        },
+        {
+          "i": 39,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3190.003
+        },
+        {
+          "i": 40,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 119.301
+        },
+        {
+          "i": 41,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 31.837
+        },
+        {
+          "i": 42,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 44.285
+        },
+        {
+          "i": 43,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 286.94
+        },
+        {
+          "i": 44,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5223.377
+        },
+        {
+          "i": 45,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 177.621
+        },
+        {
+          "i": 46,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5223.751
+        },
+        {
+          "i": 47,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2880.775
+        },
+        {
+          "i": 48,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4318.144
+        },
+        {
+          "i": 49,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4013.786
+        },
+        {
+          "i": 50,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 406.818
+        },
+        {
+          "i": 51,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5220.968
+        },
+        {
+          "i": 52,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5218.54
+        },
+        {
+          "i": 53,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2157.618
+        },
+        {
+          "i": 54,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 230.698
+        },
+        {
+          "i": 55,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5220.667
+        },
+        {
+          "i": 56,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5215.478
+        },
+        {
+          "i": 57,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 133.465
+        },
+        {
+          "i": 58,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4418.663
+        },
+        {
+          "i": 59,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 85.823
+        },
+        {
+          "i": 60,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1025.381
+        },
+        {
+          "i": 61,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3288.592
+        },
+        {
+          "i": 62,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5216.801
+        },
+        {
+          "i": 63,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4112.289
+        },
+        {
+          "i": 64,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2257.055
+        },
+        {
+          "i": 65,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1433.782
+        },
+        {
+          "i": 66,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3498.264
+        },
+        {
+          "i": 67,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5216.41
+        },
+        {
+          "i": 68,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4934.887
+        },
+        {
+          "i": 69,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5219.601
+        },
+        {
+          "i": 70,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5218.032
+        },
+        {
+          "i": 71,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5218.453
+        },
+        {
+          "i": 72,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1845.288
+        },
+        {
+          "i": 73,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3702.041
+        },
+        {
+          "i": 74,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 30.273
+        },
+        {
+          "i": 75,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5220.323
+        },
+        {
+          "i": 76,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5217.096
+        },
+        {
+          "i": 77,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5220.777
+        },
+        {
+          "i": 78,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 162.041
+        },
+        {
+          "i": 79,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4730.019
+        },
+        {
+          "i": 80,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1330.022
+        },
+        {
+          "i": 81,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3078.495
+        },
+        {
+          "i": 82,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3800.896
+        },
+        {
+          "i": 83,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3907.952
+        },
+        {
+          "i": 84,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5219.23
+        },
+        {
+          "i": 85,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 713.864
+        },
+        {
+          "i": 86,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2053.518
+        },
+        {
+          "i": 87,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2669.602
+        },
+        {
+          "i": 88,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3596.963
+        },
+        {
+          "i": 89,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1226.755
+        },
+        {
+          "i": 90,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4520.741
+        },
+        {
+          "i": 91,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 192.998
+        },
+        {
+          "i": 92,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2466.056
+        },
+        {
+          "i": 93,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5219.746
+        },
+        {
+          "i": 94,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1740.619
+        },
+        {
+          "i": 95,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3390.736
+        },
+        {
+          "i": 96,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2358.107
+        },
+        {
+          "i": 97,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 5037.521
+        },
+        {
+          "i": 98,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 608.268
+        },
+        {
+          "i": 99,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4225.673
+        }
+      ],
+      "matches_expected": false
+    },
+    {
+      "case": "n100_stock1_repeat2",
+      "concurrent_threads": 100,
+      "initial_stock": 1,
+      "quantity_per_request": 1,
+      "counts": {
+        "unexpected_error": 33,
+        "INSUFFICIENT_STOCK": 66,
+        "created": 1
+      },
+      "remaining_stock": 0,
+      "orders": 1,
+      "distinct_order_keys": 1,
+      "sale_movements": 1,
+      "sale_delta": -1,
+      "ledger_balance": 0,
+      "oversold_units": 0,
+      "duplicate_order_keys": 0,
+      "integrity": {
+        "healthy": true,
+        "products_checked": 1,
+        "orders_checked": 1,
+        "stock_mismatch_count": 0,
+        "order_mismatch_count": 0,
+        "stock_mismatches": [],
+        "order_mismatches": [],
+        "truncated": false
+      },
+      "requests": [
+        {
+          "i": 0,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5262.507
+        },
+        {
+          "i": 1,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2389.27
+        },
+        {
+          "i": 2,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 116.439
+        },
+        {
+          "i": 3,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5260.77
+        },
+        {
+          "i": 4,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5258.251
+        },
+        {
+          "i": 5,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 419.532
+        },
+        {
+          "i": 6,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 255.272
+        },
+        {
+          "i": 7,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 146.414
+        },
+        {
+          "i": 8,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4031.487
+        },
+        {
+          "i": 9,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 39.831
+        },
+        {
+          "i": 10,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2067.938
+        },
+        {
+          "i": 11,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4138.363
+        },
+        {
+          "i": 12,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1034.172
+        },
+        {
+          "i": 13,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 103.361
+        },
+        {
+          "i": 14,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 5175.888
+        },
+        {
+          "i": 15,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4763.759
+        },
+        {
+          "i": 16,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 933.472
+        },
+        {
+          "i": 17,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1340.883
+        },
+        {
+          "i": 18,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4344.646
+        },
+        {
+          "i": 19,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1137.316
+        },
+        {
+          "i": 20,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3099.686
+        },
+        {
+          "i": 21,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1546.331
+        },
+        {
+          "i": 22,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5250.917
+        },
+        {
+          "i": 23,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5249.747
+        },
+        {
+          "i": 24,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1970.26
+        },
+        {
+          "i": 25,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3721.203
+        },
+        {
+          "i": 26,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 75.192
+        },
+        {
+          "i": 27,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5247.566
+        },
+        {
+          "i": 28,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5246.475
+        },
+        {
+          "i": 29,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3614.989
+        },
+        {
+          "i": 30,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2895.141
+        },
+        {
+          "i": 31,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5252.685
+        },
+        {
+          "i": 32,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 304.681
+        },
+        {
+          "i": 33,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1866.198
+        },
+        {
+          "i": 34,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5248.267
+        },
+        {
+          "i": 35,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4967.875
+        },
+        {
+          "i": 36,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5251.428
+        },
+        {
+          "i": 37,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 522.309
+        },
+        {
+          "i": 38,
+          "outcome": "created",
+          "order_id": "39aa6ff2f243482d8a89d2723d182e50",
+          "elapsed_ms": 40.863
+        },
+        {
+          "i": 39,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5260.277
+        },
+        {
+          "i": 40,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 624.581
+        },
+        {
+          "i": 41,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4661.716
+        },
+        {
+          "i": 42,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2285.695
+        },
+        {
+          "i": 43,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2490.964
+        },
+        {
+          "i": 44,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1667.27
+        },
+        {
+          "i": 45,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 59.655
+        },
+        {
+          "i": 46,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1453.886
+        },
+        {
+          "i": 47,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 90.511
+        },
+        {
+          "i": 48,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2593.985
+        },
+        {
+          "i": 49,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5259.109
+        },
+        {
+          "i": 50,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5256.747
+        },
+        {
+          "i": 51,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5258.039
+        },
+        {
+          "i": 52,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5258.323
+        },
+        {
+          "i": 53,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5256.511
+        },
+        {
+          "i": 54,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5259.081
+        },
+        {
+          "i": 55,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3417.749
+        },
+        {
+          "i": 56,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5256.587
+        },
+        {
+          "i": 57,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5256.466
+        },
+        {
+          "i": 58,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 174.085
+        },
+        {
+          "i": 59,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5255.913
+        },
+        {
+          "i": 60,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 5262.079
+        },
+        {
+          "i": 61,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 51.98
+        },
+        {
+          "i": 62,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4869.545
+        },
+        {
+          "i": 63,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5256.481
+        },
+        {
+          "i": 64,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3313.89
+        },
+        {
+          "i": 65,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5256.147
+        },
+        {
+          "i": 66,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1137.036
+        },
+        {
+          "i": 67,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 64.336
+        },
+        {
+          "i": 68,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1245.783
+        },
+        {
+          "i": 69,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 930.018
+        },
+        {
+          "i": 70,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5250.675
+        },
+        {
+          "i": 71,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2695.734
+        },
+        {
+          "i": 72,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3210.221
+        },
+        {
+          "i": 73,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5254.27
+        },
+        {
+          "i": 74,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 724.281
+        },
+        {
+          "i": 75,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 69.71
+        },
+        {
+          "i": 76,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3517.665
+        },
+        {
+          "i": 77,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5251.793
+        },
+        {
+          "i": 78,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3826.242
+        },
+        {
+          "i": 79,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4246.546
+        },
+        {
+          "i": 80,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5257.45
+        },
+        {
+          "i": 81,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5255.174
+        },
+        {
+          "i": 82,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1027.095
+        },
+        {
+          "i": 83,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1765.827
+        },
+        {
+          "i": 84,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4450.49
+        },
+        {
+          "i": 85,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 199.562
+        },
+        {
+          "i": 86,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5253.627
+        },
+        {
+          "i": 87,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5255.434
+        },
+        {
+          "i": 88,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3930.665
+        },
+        {
+          "i": 89,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2795.844
+        },
+        {
+          "i": 90,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 828.709
+        },
+        {
+          "i": 91,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3002.128
+        },
+        {
+          "i": 92,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 37.38
+        },
+        {
+          "i": 93,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5248.608
+        },
+        {
+          "i": 94,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2176.968
+        },
+        {
+          "i": 95,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5252.541
+        },
+        {
+          "i": 96,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5252.757
+        },
+        {
+          "i": 97,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 5073.589
+        },
+        {
+          "i": 98,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4550.437
+        },
+        {
+          "i": 99,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5258.084
+        }
+      ],
+      "matches_expected": false
+    },
+    {
+      "case": "n100_stock1_repeat3",
+      "concurrent_threads": 100,
+      "initial_stock": 1,
+      "quantity_per_request": 1,
+      "counts": {
+        "INSUFFICIENT_STOCK": 59,
+        "unexpected_error": 40,
+        "created": 1
+      },
+      "remaining_stock": 0,
+      "orders": 1,
+      "distinct_order_keys": 1,
+      "sale_movements": 1,
+      "sale_delta": -1,
+      "ledger_balance": 0,
+      "oversold_units": 0,
+      "duplicate_order_keys": 0,
+      "integrity": {
+        "healthy": true,
+        "products_checked": 1,
+        "orders_checked": 1,
+        "stock_mismatch_count": 0,
+        "order_mismatch_count": 0,
+        "stock_mismatches": [],
+        "order_mismatches": [],
+        "truncated": false
+      },
+      "requests": [
+        {
+          "i": 0,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 823.797
+        },
+        {
+          "i": 1,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5237.844
+        },
+        {
+          "i": 2,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4642.363
+        },
+        {
+          "i": 3,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5234.343
+        },
+        {
+          "i": 4,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5231.346
+        },
+        {
+          "i": 5,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3611.281
+        },
+        {
+          "i": 6,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2992.869
+        },
+        {
+          "i": 7,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1962.646
+        },
+        {
+          "i": 8,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5236.392
+        },
+        {
+          "i": 9,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5232.26
+        },
+        {
+          "i": 10,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4538.761
+        },
+        {
+          "i": 11,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 513.672
+        },
+        {
+          "i": 12,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 169.374
+        },
+        {
+          "i": 13,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5232.959
+        },
+        {
+          "i": 14,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1652.864
+        },
+        {
+          "i": 15,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 617.596
+        },
+        {
+          "i": 16,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5234.334
+        },
+        {
+          "i": 17,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2682.857
+        },
+        {
+          "i": 18,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1132.061
+        },
+        {
+          "i": 19,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5231.085
+        },
+        {
+          "i": 20,
+          "outcome": "created",
+          "order_id": "68456dbf23be4ecd91f38d0878ae10b9",
+          "elapsed_ms": 39.989
+        },
+        {
+          "i": 21,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1240.088
+        },
+        {
+          "i": 22,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 58.011
+        },
+        {
+          "i": 23,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4227.489
+        },
+        {
+          "i": 24,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4742.732
+        },
+        {
+          "i": 25,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 197.428
+        },
+        {
+          "i": 26,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1754.535
+        },
+        {
+          "i": 27,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5227.787
+        },
+        {
+          "i": 28,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 305.842
+        },
+        {
+          "i": 29,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5228.289
+        },
+        {
+          "i": 30,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 5051.157
+        },
+        {
+          "i": 31,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2578.343
+        },
+        {
+          "i": 32,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3299.508
+        },
+        {
+          "i": 33,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1026.568
+        },
+        {
+          "i": 34,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5232.232
+        },
+        {
+          "i": 35,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5232.557
+        },
+        {
+          "i": 36,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4020.119
+        },
+        {
+          "i": 37,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2474.505
+        },
+        {
+          "i": 38,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5228.27
+        },
+        {
+          "i": 39,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2062.633
+        },
+        {
+          "i": 40,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5233.364
+        },
+        {
+          "i": 41,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5231.791
+        },
+        {
+          "i": 42,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5229.76
+        },
+        {
+          "i": 43,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5230.396
+        },
+        {
+          "i": 44,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 110.162
+        },
+        {
+          "i": 45,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 249.58
+        },
+        {
+          "i": 46,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4940.665
+        },
+        {
+          "i": 47,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5231.617
+        },
+        {
+          "i": 48,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5232.515
+        },
+        {
+          "i": 49,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 5152.107
+        },
+        {
+          "i": 50,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5225.377
+        },
+        {
+          "i": 51,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2778.684
+        },
+        {
+          "i": 52,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4427.526
+        },
+        {
+          "i": 53,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5222.243
+        },
+        {
+          "i": 54,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2263.573
+        },
+        {
+          "i": 55,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5221.356
+        },
+        {
+          "i": 56,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5223.789
+        },
+        {
+          "i": 57,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5223.17
+        },
+        {
+          "i": 58,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3087.081
+        },
+        {
+          "i": 59,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 45.772
+        },
+        {
+          "i": 60,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4841.203
+        },
+        {
+          "i": 61,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1543.469
+        },
+        {
+          "i": 62,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1852.286
+        },
+        {
+          "i": 63,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3394.447
+        },
+        {
+          "i": 64,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5222.751
+        },
+        {
+          "i": 65,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5224.513
+        },
+        {
+          "i": 66,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2367.355
+        },
+        {
+          "i": 67,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 65.232
+        },
+        {
+          "i": 68,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 83.549
+        },
+        {
+          "i": 69,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2882.922
+        },
+        {
+          "i": 70,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3913.382
+        },
+        {
+          "i": 71,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5227.678
+        },
+        {
+          "i": 72,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 710.747
+        },
+        {
+          "i": 73,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3808.904
+        },
+        {
+          "i": 74,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3500.417
+        },
+        {
+          "i": 75,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 138.317
+        },
+        {
+          "i": 76,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5228.926
+        },
+        {
+          "i": 77,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5228.634
+        },
+        {
+          "i": 78,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5223.987
+        },
+        {
+          "i": 79,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5219.834
+        },
+        {
+          "i": 80,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1443.275
+        },
+        {
+          "i": 81,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5223.121
+        },
+        {
+          "i": 82,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5222.855
+        },
+        {
+          "i": 83,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5225.725
+        },
+        {
+          "i": 84,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 5235.443
+        },
+        {
+          "i": 85,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 405.32
+        },
+        {
+          "i": 86,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5226.937
+        },
+        {
+          "i": 87,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5224.566
+        },
+        {
+          "i": 88,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4324.2
+        },
+        {
+          "i": 89,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3707.578
+        },
+        {
+          "i": 90,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 920.251
+        },
+        {
+          "i": 91,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 40.409
+        },
+        {
+          "i": 92,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2163.856
+        },
+        {
+          "i": 93,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3193.812
+        },
+        {
+          "i": 94,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5226.668
+        },
+        {
+          "i": 95,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5228.294
+        },
+        {
+          "i": 96,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5225.994
+        },
+        {
+          "i": 97,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1338.968
+        },
+        {
+          "i": 98,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5223.584
+        },
+        {
+          "i": 99,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4127.235
+        }
+      ],
+      "matches_expected": false
+    },
+    {
+      "case": "n100_stock10_repeat1",
+      "concurrent_threads": 100,
+      "initial_stock": 10,
+      "quantity_per_request": 1,
+      "counts": {
+        "created": 10,
+        "INSUFFICIENT_STOCK": 77,
+        "unexpected_error": 13
+      },
+      "remaining_stock": 0,
+      "orders": 10,
+      "distinct_order_keys": 10,
+      "sale_movements": 10,
+      "sale_delta": -10,
+      "ledger_balance": 0,
+      "oversold_units": 0,
+      "duplicate_order_keys": 0,
+      "integrity": {
+        "healthy": true,
+        "products_checked": 1,
+        "orders_checked": 10,
+        "stock_mismatch_count": 0,
+        "order_mismatch_count": 0,
+        "stock_mismatches": [],
+        "order_mismatches": [],
+        "truncated": false
+      },
+      "requests": [
+        {
+          "i": 0,
+          "outcome": "created",
+          "order_id": "887376833a33480eb59bcab7a7827d5f",
+          "elapsed_ms": 42.176
+        },
+        {
+          "i": 1,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1967.757
+        },
+        {
+          "i": 2,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 726.413
+        },
+        {
+          "i": 3,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 102.698
+        },
+        {
+          "i": 4,
+          "outcome": "created",
+          "order_id": "9563fd0876c04ebea9f69f2154c9da45",
+          "elapsed_ms": 79.124
+        },
+        {
+          "i": 5,
+          "outcome": "created",
+          "order_id": "7f593650b9c64487b5c18902a2c76a7a",
+          "elapsed_ms": 90.802
+        },
+        {
+          "i": 6,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2689.764
+        },
+        {
+          "i": 7,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 174.248
+        },
+        {
+          "i": 8,
+          "outcome": "created",
+          "order_id": "b7d0deb4146b4dfd84a73782439d277c",
+          "elapsed_ms": 66.893
+        },
+        {
+          "i": 9,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 416.485
+        },
+        {
+          "i": 10,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2071.381
+        },
+        {
+          "i": 11,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3925.58
+        },
+        {
+          "i": 12,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 119.11
+        },
+        {
+          "i": 13,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 149.425
+        },
+        {
+          "i": 14,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1658.694
+        },
+        {
+          "i": 15,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 198.017
+        },
+        {
+          "i": 16,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 518.656
+        },
+        {
+          "i": 17,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 112.513
+        },
+        {
+          "i": 18,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1761.281
+        },
+        {
+          "i": 19,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4955.066
+        },
+        {
+          "i": 20,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 204.046
+        },
+        {
+          "i": 21,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5240.538
+        },
+        {
+          "i": 22,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3512.276
+        },
+        {
+          "i": 23,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 257.331
+        },
+        {
+          "i": 24,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 258.881
+        },
+        {
+          "i": 25,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 617.981
+        },
+        {
+          "i": 26,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1230.263
+        },
+        {
+          "i": 27,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 94.308
+        },
+        {
+          "i": 28,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 214.518
+        },
+        {
+          "i": 29,
+          "outcome": "created",
+          "order_id": "32286b0c012b4584b0ed86b7465c4cfc",
+          "elapsed_ms": 48.98
+        },
+        {
+          "i": 30,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2581.804
+        },
+        {
+          "i": 31,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 5058.296
+        },
+        {
+          "i": 32,
+          "outcome": "created",
+          "order_id": "0a376de620d840b09984d6edc8adf025",
+          "elapsed_ms": 52.288
+        },
+        {
+          "i": 33,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 311.344
+        },
+        {
+          "i": 34,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 323.317
+        },
+        {
+          "i": 35,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 251.161
+        },
+        {
+          "i": 36,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5239.719
+        },
+        {
+          "i": 37,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 268.606
+        },
+        {
+          "i": 38,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 104.923
+        },
+        {
+          "i": 39,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5239.914
+        },
+        {
+          "i": 40,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 177.026
+        },
+        {
+          "i": 41,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5238.802
+        },
+        {
+          "i": 42,
+          "outcome": "created",
+          "order_id": "16a4d27172d14d34b4778f094852ee85",
+          "elapsed_ms": 70.398
+        },
+        {
+          "i": 43,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5236.403
+        },
+        {
+          "i": 44,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2267.734
+        },
+        {
+          "i": 45,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4430.839
+        },
+        {
+          "i": 46,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2995.497
+        },
+        {
+          "i": 47,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4224.443
+        },
+        {
+          "i": 48,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3710.122
+        },
+        {
+          "i": 49,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 207.216
+        },
+        {
+          "i": 50,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 152.532
+        },
+        {
+          "i": 51,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5238.836
+        },
+        {
+          "i": 52,
+          "outcome": "created",
+          "order_id": "8c1939b12449434e90fa3de085d409b1",
+          "elapsed_ms": 64.624
+        },
+        {
+          "i": 53,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2170.496
+        },
+        {
+          "i": 54,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3818.542
+        },
+        {
+          "i": 55,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4536.444
+        },
+        {
+          "i": 56,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 5235.957
+        },
+        {
+          "i": 57,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2782.467
+        },
+        {
+          "i": 58,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 299.214
+        },
+        {
+          "i": 59,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3196.318
+        },
+        {
+          "i": 60,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1861.155
+        },
+        {
+          "i": 61,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1337.405
+        },
+        {
+          "i": 62,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4125.712
+        },
+        {
+          "i": 63,
+          "outcome": "created",
+          "order_id": "f223e369064d47ae86c034e91edbbb5e",
+          "elapsed_ms": 76.089
+        },
+        {
+          "i": 64,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5232.96
+        },
+        {
+          "i": 65,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3402.158
+        },
+        {
+          "i": 66,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5232.169
+        },
+        {
+          "i": 67,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 504.904
+        },
+        {
+          "i": 68,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4639.626
+        },
+        {
+          "i": 69,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5236.666
+        },
+        {
+          "i": 70,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3301.384
+        },
+        {
+          "i": 71,
+          "outcome": "created",
+          "order_id": "257a6302a75d47d99bbd31df9d857b34",
+          "elapsed_ms": 44.287
+        },
+        {
+          "i": 72,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1444.53
+        },
+        {
+          "i": 73,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 160.162
+        },
+        {
+          "i": 74,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4741.841
+        },
+        {
+          "i": 75,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 5157.633
+        },
+        {
+          "i": 76,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 132.479
+        },
+        {
+          "i": 77,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 926.064
+        },
+        {
+          "i": 78,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3095.669
+        },
+        {
+          "i": 79,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 822.443
+        },
+        {
+          "i": 80,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 403.703
+        },
+        {
+          "i": 81,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4330.176
+        },
+        {
+          "i": 82,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3608.725
+        },
+        {
+          "i": 83,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 174.695
+        },
+        {
+          "i": 84,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1024.165
+        },
+        {
+          "i": 85,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2889.741
+        },
+        {
+          "i": 86,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5235.441
+        },
+        {
+          "i": 87,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4846.179
+        },
+        {
+          "i": 88,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5234.242
+        },
+        {
+          "i": 89,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4224.101
+        },
+        {
+          "i": 90,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 609.035
+        },
+        {
+          "i": 91,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2473.675
+        },
+        {
+          "i": 92,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 113.383
+        },
+        {
+          "i": 93,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1132.699
+        },
+        {
+          "i": 94,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1550.555
+        },
+        {
+          "i": 95,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4020.646
+        },
+        {
+          "i": 96,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 131.417
+        },
+        {
+          "i": 97,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5237.897
+        },
+        {
+          "i": 98,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2370.842
+        },
+        {
+          "i": 99,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5242.191
+        }
+      ],
+      "matches_expected": false
+    },
+    {
+      "case": "n100_stock10_repeat2",
+      "concurrent_threads": 100,
+      "initial_stock": 10,
+      "quantity_per_request": 1,
+      "counts": {
+        "INSUFFICIENT_STOCK": 61,
+        "unexpected_error": 29,
+        "created": 10
+      },
+      "remaining_stock": 0,
+      "orders": 10,
+      "distinct_order_keys": 10,
+      "sale_movements": 10,
+      "sale_delta": -10,
+      "ledger_balance": 0,
+      "oversold_units": 0,
+      "duplicate_order_keys": 0,
+      "integrity": {
+        "healthy": true,
+        "products_checked": 1,
+        "orders_checked": 10,
+        "stock_mismatch_count": 0,
+        "order_mismatch_count": 0,
+        "stock_mismatches": [],
+        "order_mismatches": [],
+        "truncated": false
+      },
+      "requests": [
+        {
+          "i": 0,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4483.669
+        },
+        {
+          "i": 1,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 945.351
+        },
+        {
+          "i": 2,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3234.964
+        },
+        {
+          "i": 3,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1774.826
+        },
+        {
+          "i": 4,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 429.071
+        },
+        {
+          "i": 5,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5285.877
+        },
+        {
+          "i": 6,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3441.008
+        },
+        {
+          "i": 7,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 186.481
+        },
+        {
+          "i": 8,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4998.54
+        },
+        {
+          "i": 9,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2713.741
+        },
+        {
+          "i": 10,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5288.792
+        },
+        {
+          "i": 11,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2089.384
+        },
+        {
+          "i": 12,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4585.698
+        },
+        {
+          "i": 13,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 215.824
+        },
+        {
+          "i": 14,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 634.22
+        },
+        {
+          "i": 15,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 5297.295
+        },
+        {
+          "i": 16,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5287.829
+        },
+        {
+          "i": 17,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3336.855
+        },
+        {
+          "i": 18,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5283.942
+        },
+        {
+          "i": 19,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2294.787
+        },
+        {
+          "i": 20,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1257.941
+        },
+        {
+          "i": 21,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5285.407
+        },
+        {
+          "i": 22,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5286.776
+        },
+        {
+          "i": 23,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5278.186
+        },
+        {
+          "i": 24,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3857.606
+        },
+        {
+          "i": 25,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5285.243
+        },
+        {
+          "i": 26,
+          "outcome": "created",
+          "order_id": "0608e44e01854364b2446de624a3b41b",
+          "elapsed_ms": 54.128
+        },
+        {
+          "i": 27,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3645.229
+        },
+        {
+          "i": 28,
+          "outcome": "created",
+          "order_id": "461fc065cb3b4560a3a2b572723e3b05",
+          "elapsed_ms": 62.31
+        },
+        {
+          "i": 29,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5283.744
+        },
+        {
+          "i": 30,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5285.227
+        },
+        {
+          "i": 31,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5277.307
+        },
+        {
+          "i": 32,
+          "outcome": "created",
+          "order_id": "440d18f0b42845468160d431729fb347",
+          "elapsed_ms": 80.504
+        },
+        {
+          "i": 33,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5274.867
+        },
+        {
+          "i": 34,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 207.894
+        },
+        {
+          "i": 35,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1359.716
+        },
+        {
+          "i": 36,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4686.925
+        },
+        {
+          "i": 37,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3025.956
+        },
+        {
+          "i": 38,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 262.268
+        },
+        {
+          "i": 39,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 268.085
+        },
+        {
+          "i": 40,
+          "outcome": "created",
+          "order_id": "2938339f07aa4b4c9a285e955208a699",
+          "elapsed_ms": 45.077
+        },
+        {
+          "i": 41,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2917.686
+        },
+        {
+          "i": 42,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4164.913
+        },
+        {
+          "i": 43,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 146.527
+        },
+        {
+          "i": 44,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 522.484
+        },
+        {
+          "i": 45,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 316.454
+        },
+        {
+          "i": 46,
+          "outcome": "created",
+          "order_id": "ffb2de1b510f4dcc9b3e4ab766243034",
+          "elapsed_ms": 117.188
+        },
+        {
+          "i": 47,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 317.022
+        },
+        {
+          "i": 48,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5276.435
+        },
+        {
+          "i": 49,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3536.254
+        },
+        {
+          "i": 50,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5280.202
+        },
+        {
+          "i": 51,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 176.299
+        },
+        {
+          "i": 52,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5278.132
+        },
+        {
+          "i": 53,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2603.604
+        },
+        {
+          "i": 54,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1664.619
+        },
+        {
+          "i": 55,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1454.747
+        },
+        {
+          "i": 56,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5279.518
+        },
+        {
+          "i": 57,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3742.306
+        },
+        {
+          "i": 58,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1039.391
+        },
+        {
+          "i": 59,
+          "outcome": "created",
+          "order_id": "40421eea9e224db8b74ffbaca47baf8c",
+          "elapsed_ms": 55.734
+        },
+        {
+          "i": 60,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2393.169
+        },
+        {
+          "i": 61,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5278.593
+        },
+        {
+          "i": 62,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 5198.858
+        },
+        {
+          "i": 63,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 113.683
+        },
+        {
+          "i": 64,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5278.173
+        },
+        {
+          "i": 65,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4785.968
+        },
+        {
+          "i": 66,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3954.716
+        },
+        {
+          "i": 67,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 526.536
+        },
+        {
+          "i": 68,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2807.431
+        },
+        {
+          "i": 69,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2186.937
+        },
+        {
+          "i": 70,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5281.544
+        },
+        {
+          "i": 71,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 833.163
+        },
+        {
+          "i": 72,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5278.327
+        },
+        {
+          "i": 73,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 149.167
+        },
+        {
+          "i": 74,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5278.449
+        },
+        {
+          "i": 75,
+          "outcome": "created",
+          "order_id": "076adf6813a843d49667c748dcbb5de2",
+          "elapsed_ms": 68.513
+        },
+        {
+          "i": 76,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4261.571
+        },
+        {
+          "i": 77,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5278.809
+        },
+        {
+          "i": 78,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5280.758
+        },
+        {
+          "i": 79,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5276.433
+        },
+        {
+          "i": 80,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5278.39
+        },
+        {
+          "i": 81,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5280.082
+        },
+        {
+          "i": 82,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1562.303
+        },
+        {
+          "i": 83,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5276.725
+        },
+        {
+          "i": 84,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 733.663
+        },
+        {
+          "i": 85,
+          "outcome": "created",
+          "order_id": "8ff3d98b35084b55b554619db40f90f0",
+          "elapsed_ms": 73.876
+        },
+        {
+          "i": 86,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2502.342
+        },
+        {
+          "i": 87,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1972.855
+        },
+        {
+          "i": 88,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4058.706
+        },
+        {
+          "i": 89,
+          "outcome": "created",
+          "order_id": "56c32f31234f43cfbebab2350b6511fc",
+          "elapsed_ms": 96.491
+        },
+        {
+          "i": 90,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4890.451
+        },
+        {
+          "i": 91,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 418.418
+        },
+        {
+          "i": 92,
+          "outcome": "created",
+          "order_id": "feae3766f04d4a19abffcd04bf2e7007",
+          "elapsed_ms": 92.422
+        },
+        {
+          "i": 93,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4369.163
+        },
+        {
+          "i": 94,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 5092.312
+        },
+        {
+          "i": 95,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1870.912
+        },
+        {
+          "i": 96,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3125.885
+        },
+        {
+          "i": 97,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1140.867
+        },
+        {
+          "i": 98,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5273.422
+        },
+        {
+          "i": 99,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5285.34
+        }
+      ],
+      "matches_expected": false
+    },
+    {
+      "case": "n100_stock10_repeat3",
+      "concurrent_threads": 100,
+      "initial_stock": 10,
+      "quantity_per_request": 1,
+      "counts": {
+        "INSUFFICIENT_STOCK": 66,
+        "created": 10,
+        "unexpected_error": 24
+      },
+      "remaining_stock": 0,
+      "orders": 10,
+      "distinct_order_keys": 10,
+      "sale_movements": 10,
+      "sale_delta": -10,
+      "ledger_balance": 0,
+      "oversold_units": 0,
+      "duplicate_order_keys": 0,
+      "integrity": {
+        "healthy": true,
+        "products_checked": 1,
+        "orders_checked": 10,
+        "stock_mismatch_count": 0,
+        "order_mismatch_count": 0,
+        "stock_mismatches": [],
+        "order_mismatches": [],
+        "truncated": false
+      },
+      "requests": [
+        {
+          "i": 0,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1345.175
+        },
+        {
+          "i": 1,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4137.046
+        },
+        {
+          "i": 2,
+          "outcome": "created",
+          "order_id": "372217cc4f824d1dabfef06c11f344d1",
+          "elapsed_ms": 61.671
+        },
+        {
+          "i": 3,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3000.53
+        },
+        {
+          "i": 4,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1242.324
+        },
+        {
+          "i": 5,
+          "outcome": "created",
+          "order_id": "e3b3b05c3622426d933fb03fd90c5426",
+          "elapsed_ms": 42.957
+        },
+        {
+          "i": 6,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5256.754
+        },
+        {
+          "i": 7,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 514.609
+        },
+        {
+          "i": 8,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3205.143
+        },
+        {
+          "i": 9,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2169.252
+        },
+        {
+          "i": 10,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2477.893
+        },
+        {
+          "i": 11,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1653.928
+        },
+        {
+          "i": 12,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4550.595
+        },
+        {
+          "i": 13,
+          "outcome": "created",
+          "order_id": "5b6a63cff32a41ee9690802d965241a4",
+          "elapsed_ms": 76.026
+        },
+        {
+          "i": 14,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 617.238
+        },
+        {
+          "i": 15,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5257.272
+        },
+        {
+          "i": 16,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5256.171
+        },
+        {
+          "i": 17,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1034.88
+        },
+        {
+          "i": 18,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3822.015
+        },
+        {
+          "i": 19,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3616.349
+        },
+        {
+          "i": 20,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4962.646
+        },
+        {
+          "i": 21,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2270.403
+        },
+        {
+          "i": 22,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4652.12
+        },
+        {
+          "i": 23,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2894.494
+        },
+        {
+          "i": 24,
+          "outcome": "created",
+          "order_id": "feca475afea246269b028880dabdf1cd",
+          "elapsed_ms": 47.02
+        },
+        {
+          "i": 25,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5254.189
+        },
+        {
+          "i": 26,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1960.801
+        },
+        {
+          "i": 27,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 820.996
+        },
+        {
+          "i": 28,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 171.217
+        },
+        {
+          "i": 29,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5250.423
+        },
+        {
+          "i": 30,
+          "outcome": "created",
+          "order_id": "03cc9f62c1d0419b95d27b4930c37229",
+          "elapsed_ms": 74.681
+        },
+        {
+          "i": 31,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 5164.319
+        },
+        {
+          "i": 32,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5252.162
+        },
+        {
+          "i": 33,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5249.035
+        },
+        {
+          "i": 34,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4234.011
+        },
+        {
+          "i": 35,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 178.705
+        },
+        {
+          "i": 36,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2578.918
+        },
+        {
+          "i": 37,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2057.467
+        },
+        {
+          "i": 38,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1548.353
+        },
+        {
+          "i": 39,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5255.359
+        },
+        {
+          "i": 40,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1857.176
+        },
+        {
+          "i": 41,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5253.688
+        },
+        {
+          "i": 42,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5252.34
+        },
+        {
+          "i": 43,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 141.966
+        },
+        {
+          "i": 44,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5252.935
+        },
+        {
+          "i": 45,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 929.579
+        },
+        {
+          "i": 46,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1753.266
+        },
+        {
+          "i": 47,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5251.968
+        },
+        {
+          "i": 48,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 716.678
+        },
+        {
+          "i": 49,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5253.881
+        },
+        {
+          "i": 50,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 407.571
+        },
+        {
+          "i": 51,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5250.334
+        },
+        {
+          "i": 52,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1135.786
+        },
+        {
+          "i": 53,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 304.153
+        },
+        {
+          "i": 54,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3928.528
+        },
+        {
+          "i": 55,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5251.452
+        },
+        {
+          "i": 56,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5250.629
+        },
+        {
+          "i": 57,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3092.018
+        },
+        {
+          "i": 58,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3407.317
+        },
+        {
+          "i": 59,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 170.043
+        },
+        {
+          "i": 60,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5246.145
+        },
+        {
+          "i": 61,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4031.093
+        },
+        {
+          "i": 62,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 266.905
+        },
+        {
+          "i": 63,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5249.928
+        },
+        {
+          "i": 64,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 212.515
+        },
+        {
+          "i": 65,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 431.344
+        },
+        {
+          "i": 66,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 115.709
+        },
+        {
+          "i": 67,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 5262.492
+        },
+        {
+          "i": 68,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3302.863
+        },
+        {
+          "i": 69,
+          "outcome": "created",
+          "order_id": "2acf4ba0a9954a57bff1ea44e7136fa2",
+          "elapsed_ms": 105.666
+        },
+        {
+          "i": 70,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 206.134
+        },
+        {
+          "i": 71,
+          "outcome": "created",
+          "order_id": "e3e23d503563490f85bcae0459e9d90d",
+          "elapsed_ms": 80.773
+        },
+        {
+          "i": 72,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5249.049
+        },
+        {
+          "i": 73,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3714.695
+        },
+        {
+          "i": 74,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5248.563
+        },
+        {
+          "i": 75,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 326.925
+        },
+        {
+          "i": 76,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4438.425
+        },
+        {
+          "i": 77,
+          "outcome": "created",
+          "order_id": "b87bc56781a941afa47274492c343cf0",
+          "elapsed_ms": 64.18
+        },
+        {
+          "i": 78,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 194.066
+        },
+        {
+          "i": 79,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5249.212
+        },
+        {
+          "i": 80,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4854.039
+        },
+        {
+          "i": 81,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5249.611
+        },
+        {
+          "i": 82,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4749.175
+        },
+        {
+          "i": 83,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 3507.86
+        },
+        {
+          "i": 84,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5249.91
+        },
+        {
+          "i": 85,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2368.485
+        },
+        {
+          "i": 86,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 139.017
+        },
+        {
+          "i": 87,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 259.409
+        },
+        {
+          "i": 88,
+          "outcome": "unexpected_error",
+          "error_type": "OperationalError",
+          "error": "database is locked",
+          "elapsed_ms": 5247.233
+        },
+        {
+          "i": 89,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 543.78
+        },
+        {
+          "i": 90,
+          "outcome": "created",
+          "order_id": "31559fb27a8c4dbf83820850267ba64a",
+          "elapsed_ms": 47.693
+        },
+        {
+          "i": 91,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 1441.314
+        },
+        {
+          "i": 92,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 119.002
+        },
+        {
+          "i": 93,
+          "outcome": "created",
+          "order_id": "2f47f105779e420f94224fe3700b7780",
+          "elapsed_ms": 96.538
+        },
+        {
+          "i": 94,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 148.973
+        },
+        {
+          "i": 95,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2785.674
+        },
+        {
+          "i": 96,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 5064.488
+        },
+        {
+          "i": 97,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 245.807
+        },
+        {
+          "i": 98,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 4337.898
+        },
+        {
+          "i": 99,
+          "outcome": "INSUFFICIENT_STOCK",
+          "status": 409,
+          "elapsed_ms": 2685.015
+        }
+      ],
+      "matches_expected": false
+    }
+  ]
+}

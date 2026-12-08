@@ -1,0 +1,117 @@
+﻿{
+    "recorded_utc":  "2026-11-09T06:38:56.8469225Z",
+    "sqlite":  {
+                   "repo":  "E:\\Projects\\commerce-ledger",
+                   "head":  "a15bfce4af4c18acbc0837b0ae082a0a00480236",
+                   "branch":  "feat/verified-recovery",
+                   "status":  [
+                                  " M README.md",
+                                  " M docs/03-learning.md",
+                                  "?? .artifacts/U100-20261109/receipt.json"
+                              ],
+                   "remote_refs":  [
+                                       "659374c430a546b593413f93bcb2e9747317169e\tHEAD",
+                                       "2e48f9f69f399879034f5268aa465db56aec2c80\trefs/heads/feat/verified-recovery",
+                                       "2e48f9f69f399879034f5268aa465db56aec2c80\trefs/pull/1/head"
+                                   ],
+                   "dirty_file_hashes":  {
+                                             "docs/03-learning.md":  "7B32000C8D18683EBA36C8B3A13CCE537C4AFB509429847DDCF638DD828ED0B9",
+                                             "README.md":  "7E8804FAA3D673AA83E380C873D058214A48AF7F3D1A9F73225D8F5F04C236C5"
+                                         }
+               },
+    "postgres":  {
+                     "root":  "E:\\Projects\\commerce-ledger-postgres",
+                     "git_repository":  false,
+                     "candidate_source":  "E:\\Projects\\commerce-ledger-postgres\\candidate-v3\\source",
+                     "source_file_count":  64,
+                     "source_file_hashes":  {
+                                                ".gitignore":  "1F7C7ED33A8B0D214D30387E9E19F515A5E8A97D901EF07836F16C650B50B590",
+                                                "app\\__init__.py":  "01BA4719C80B6FE911B091A7C05124B64EEECE964E09C058EF8F9805DACA546B",
+                                                "tests\\test_demo_hub.py":  "6D6291D24D038B2F4A7C1C2FB8360E487E9C04FACCA8020A6E5C80A04969225C",
+                                                ".gitattributes":  "93CC3EA6A05430E6A9E07A1006A94ABD698C6285D3FC5A8D7DA639A73E537C7D",
+                                                "docs\\10-order-code-map.md":  "3F6397189A5E272C48AE1D1D956FEDE712AA5F97EEDA7D035C0B936222D3346D",
+                                                "docs\\03-learning.md":  "02546F4D8AF7B84E1527D691CF0DC0106830EDD908D74B00FD21DFC11010548C",
+                                                "docs\\08-reconciliation-learning.md":  "B5FF6BCD55851CFAF7A5253233A5B7AB6C42C391D3ED9EC21D43FB6D4E046A85",
+                                                "docs\\19-postgresql-backup-restore.md":  "86B6ECD8428BE8E7617C24182762590008D98309E1149C045B4F07B0612A413B",
+                                                "tests\\test_backend.py":  "6BC7234F5458B31115D9EDE8C4C0064806641086B71E8B3CBB53EDEF27FB409A",
+                                                "tests\\test_recovery.py":  "0502E9C3A3C73D21DE815341CC511D3150A1994737BF373E1658ECCC7FE22A9E",
+                                                "scripts\\migration_demo.py":  "44224DA4604A60482EEE7B601E3EEF9FA968BBF5A45229D771DDE174375F8CC3",
+                                                "app\\postgres.py":  "1E351F62656B383C9430684B90EDE67F19A6F47625A65932BC19A59C1CEFFAFD",
+                                                "app\\schemas.py":  "0BDF0889158E77512FE71FA900F971C88572C6D5D7DB134E6531ED6F8D37D62E",
+                                                "docs\\17-synthetic-sales.md":  "214B78FFC1C969A0CF60934CA37886A65DB9C8DCF51AFABCD2932436372699D6",
+                                                "app\\security.py":  "5C84BA1586EFF676831BBBFF4545E6C745ACCDEAD8639B1BC6559C47D16103B1",
+                                                "docs\\01-reference-review.md":  "FCC21E898AAB734B9EF1713C5C55F20DB3CACB78D4D8C9C7904DB5FF8B8D2A10",
+                                                "docs\\test-results.xml":  "BABC7EA8854C0EBDB2F21572314CD9D39EAE2940C80D12B5D45911B4CB0F9850",
+                                                "docs\\11-migrations-and-local-running.md":  "29DFD8C6537DDFED861D90A3EAA62F88BEF7155A65C5192AAFA347A8CDDC2FEA",
+                                                "app\\seed.py":  "9BA0AB7F7234F9257274948E76886CF6BF00AC694CA860C6059FB1DFFD6D3985",
+                                                "app\\service.py":  "36F8D021585FD252040E35DDBCFE3DE4DF78E1671341001F407F28BA538A8AEC",
+                                                "tests\\test_postgres_gate.py":  "128F9956949BD1C6659092CC8113B2295C7B465C0668761FF28B6664C6638006",
+                                                "docs\\04-data-and-roadmap.md":  "1531019BE4317C4CFAF686C865DC19C6716CDA46E706CB9E1257135E97EEB4B7",
+                                                "app\\postgres_migrations\\002_history_guards.sql":  "D3F78E6095F6A909A681C9688E3F7F431015F7F48205AFBD05F40CBDA81BD3DF",
+                                                "tests\\test_synthetic_sales.py":  "1889AF1074DA29482C705F89BD8D7DE1B4A99691E74DDC5216D4A5B87FE04813",
+                                                "pytest.ini":  "3371778ED524D0B922737C6AD06600492A37E77A8831BF2449D86313F6C0AC34",
+                                                "app\\recovery.py":  "08266FC1A27CBFD5E06E76FDC423CEAC1607C1AEB9B4182197892032C5D4D968",
+                                                "app\\postgres_migrations\\001_initial.sql":  "2DCA1F6C8F10A0922B0189C313C32142378CC3D32D33FC8261C5C3F2912F31F4",
+                                                "tests\\test_postgres_adapter.py":  "1F724F8C92171889C23249C1AFE664A73E0C15A4C5E450BE9E75C2DF47CB79DB",
+                                                "app\\db.py":  "6DC1471C55DAC573644FDCC82A900CEBAD270B3DED1BF1A6EC17DFC0193A10A8",
+                                                "scripts\\synthetic_sales.py":  "F40450ECFAFC15A5D4284B269A4B31FAF5D1B379D498F071D9E465E2551F2410",
+                                                "docs\\05-verification.md":  "71BE5C9C65A3877B40084460341E9669E76E199F2AF8247F83D63799DAD4C0E1",
+                                                "docs\\09-security-boundaries.md":  "5860459754BE1974D0B04D4CA875D22589E1D9213A792565643EDC011A60727D",
+                                                "docs\\14-recovery-verification.md":  "4070846D3D5183D6F37FDE39CC2965C63D10C88943ABB988A5BCC49C9AFF2179",
+                                                "app\\main.py":  "1B1CB6BFD664190EA91B5A3E1BF700023653B02983F9251FDDB615C634E7F0C0",
+                                                "web\\demo_hub.html":  "BFB34BE861975887B87435A2E06FF4A04F3F34BDC04A356C2AB50A2167236139",
+                                                "app\\demo_hub.py":  "2C5A2D3B10393FE3A56921C12B47B0EB76B9E724B5C17D414C8A4491E0D45565",
+                                                "scripts\\verify_postgres.py":  "81DFBF4C12833D53A8C80BEC5A51E6EC4F6000853B613F698921A70A4E6CBBEC",
+                                                "docs\\16-postgresql-candidate.md":  "141E00F77DE2F6EF4E6C38C4B4D42CEC13A4E64FE24659995898E6866B85C0A8",
+                                                "app\\schema.sql":  "AAC6FB6A899EEBADA967DAFAC27560F24BA7E451F6B9D076B08AC550BF566373",
+                                                "docs\\openapi.json":  "1540EAD2242C6FA8334BF668F4A5A6A1506BFEBC2659E8050AEBC77DBDC4A6D5",
+                                                "scripts\\recovery_demo.py":  "28CD2C5EB60182285A626B48B2A772B469DBE1F5AB694F7A65E25F24DD2425FE",
+                                                "docs\\06-code-walkthrough.md":  "926BCD8B857871FD2E0316A7EE675E263F4CC5706AC6509312C8EB3EC797B9F8",
+                                                "scripts\\_postgres_pytest_runner.py":  "DE93AA5020E3106AF72A5953E4101FD77F9863344E465BC54702949E72441FAA",
+                                                "scripts\\demo.py":  "878ADF4E50760FA8A0E79DB6CA53BBD8DF042E50E512E00647A2DA59CD2777B4",
+                                                "app\\migrate.py":  "674B90D3C2A83A56C41256B74FB03AD7A8CBA08B9227F4315CAEBC3B143E12B0",
+                                                "docs\\18-local-postgresql-verification.md":  "18A9F1D1ED1CAF0034AB3A70C93EEE1D58F8BADD92F26D4FDA38C40E2762FCFF",
+                                                "docs\\07-stage-delivery.md":  "7C57BD9B8CC3065B6DACFC9450DFF8CA66C15D6F5CF4E29C6039D3501D0237E6",
+                                                "scripts\\start_transaction_lab.py":  "C37E1793E94D7AAB7F980DF92B3EF7FA2208B4DB3446F566AE493FF36B6F6ECB",
+                                                "README.md":  "902562418471DDF0F487DC22F17CAABFFB29EA719A335FDC94D68E3712C60BE8",
+                                                "docs\\20-sqlite-postgres-migration-plan.md":  "9E56C58796407574AC6B532C687EB648DDD7C5AD13A55CE2D3A7BADA58F2E49C",
+                                                "scripts\\local_demo_hub.py":  "6C2A273A920353381D3B12B43D31B0FD4DED7D3EAD68F7616C98B9747B08EAA8",
+                                                "docs\\12-publication-verification.md":  "CA39F063DCD1B18472D4613A8951F2F138F2C8473B27FD7B67089E46C368D4F8",
+                                                "docs\\22-local-transaction-demo.md":  "497A7C8B791CB1244E5B28979EC67D1AF3FE81F3C1E24BAC3682AB727C40139C",
+                                                "app\\postgres_migrate.py":  "2157024F1E81AD11175C3F0802C30EEC745ADF3CFC13BCBAF274F516A913690E",
+                                                "docs\\15-interview-guide.md":  "BF6BC589D9E8FC55FD9139F4782DA8175A63159D2FFC7CB5689BB43869286C79",
+                                                "docs\\13-backup-and-recovery.md":  "2FAE83D2E7643BE4DB8439F3538C5F44DCAE0E7FE79A87DAA1DE9E768979C67F",
+                                                "requirements-postgres.txt":  "880A68D71EF78BDC4495B5C140CB772EF9E27840A640390603F3181EFA24F7D5",
+                                                "docs\\02-design.md":  "E6C1DE17E75768A38C445C3DCD2CE208D2195C110F0F29DD38A959A709E3C6BB",
+                                                "scripts\\smoke_http.py":  "1A4984171D7C74C31E465096CA673C69244260702B11F800D533B962DB9912F5",
+                                                "docs\\21-synthetic-sqlite-postgres-migration.md":  "5D7E4DF5F2B2111048868A38256470F8007BF4353A296EAF3425B6CCFD098CCE",
+                                                "docs\\23-demo-result-persistence.md":  "1E79A23F6D04C33FB49ACBA2C3A13B0CCBF8F9C459D4D0E83074D2F6421CEE4B",
+                                                "app\\migrations\\002_history_guards.sql":  "4A6DA5DD140221C0F98390A513FEE9FF77F8C2FDD42056953FF6CD24B00D4494",
+                                                "requirements.txt":  "F479E63ADCBEEC1ADA367F97A3C040155C0517318E3D5D04441446198D30C50F",
+                                                "tests\\test_postgres.py":  "D6241E4B53D984132A8A0055FCDD0953DB590E1F2B1722F57A18C7A46CFE4524"
+                                            },
+                     "runtime_service":  "no postgres process or service observed in read-only check",
+                     "historical_evidence":  [
+                                                 {
+                                                     "path":  "E:\\Projects\\commerce-ledger-postgres\\.runtime\\pg-setup\\acceptance-20261104T042946Z\\postgres-tests.xml",
+                                                     "sha256":  "0376D3F49FFEDC991C0FBE49A2FDFB670A919DFD1B071F12E72F09EA6C57F134",
+                                                     "status":  "historical; not rerun"
+                                                 },
+                                                 {
+                                                     "path":  "E:\\Projects\\commerce-ledger-postgres\\.runtime\\demo-persistence-fix\\20261104T103516Z\\regression.xml",
+                                                     "sha256":  "1A14BA0E2967AA2DA6819B1AD50B3F730F338F53A919B9D8C19F6C5362B52B69",
+                                                     "status":  "historical; not rerun"
+                                                 },
+                                                 {
+                                                     "path":  "E:\\Projects\\commerce-ledger-postgres\\.runtime\\backups\\20261104T043934Z_01b13f6c\\report.json",
+                                                     "sha256":  "8B7C8E7378ED67DC6AEA8D594CB5B266319E077CA775A6844F83EC0A74D25C31",
+                                                     "status":  "historical; not rerun"
+                                                 }
+                                             ]
+                 },
+    "remote_cloud":  {
+                         "sqlite_pr1_head":  "2e48f9f69f399879034f5268aa465db56aec2c80",
+                         "cloud_space_package":  "not on disk; no download/retry attempted",
+                         "postgres_candidate":  "not pushed/unknown remote"
+                     }
+}
