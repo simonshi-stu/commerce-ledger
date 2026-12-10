@@ -1,10 +1,12 @@
 # Commerce Ledger：商品、库存与订单后端
 
+[![CI](https://github.com/simonshi-stu/commerce-ledger/actions/workflows/ci.yml/badge.svg)](https://github.com/simonshi-stu/commerce-ledger/actions/workflows/ci.yml) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 一个用 Python + FastAPI + SQLite 写的小型电商后端，用来学关系数据库和后端业务。功能不多，重点放在"数据不能错"：最后一件商品被 20 个人同时抢、网络超时后客户端重试、取消订单要退库存，库存和流水都必须对得上；数据库坏了，要能用经过验证的备份恢复。
 
 所有商品和库存都是合成数据，金额统一用人民币分（整数）。
 
-**当前状态：** 190 项测试全部通过（2026-12-10 复跑），4 个演示脚本都能跑通。只在 SQLite 上实测过，PostgreSQL 还没有。
+**当前状态：** 190 项测试全部通过，4 个演示脚本都能跑通；CI 在 Linux 和 Windows、Python 3.10 和 3.12 上每次提交都会重跑。只在 SQLite 上实测过，PostgreSQL 还没有。
 
 ## 这个项目解决了什么
 
@@ -172,3 +174,7 @@ $env:COMMERCE_API_KEY = "local-learning-key-change-me"
 ## 参考与说明
 
 业务流程参考了开源项目 [ranxi2001/Hotel-information-management-system](https://github.com/ranxi2001/Hotel-information-management-system)（MIT）的"资源管理 → 占用资源 → 完成业务 → 报表"思路，从酒店场景改成了电商场景。代码、SQL 和数据都是独立编写的，拆解过程见 [docs/01](docs/01-reference-review.md)。开发中使用了 AI 辅助，设计取舍和验证过程都记录在 `docs/` 里。
+
+## License
+
+[MIT](LICENSE)
