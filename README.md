@@ -1,38 +1,37 @@
-> **当前状态（2026-12-10 复跑）：** `pytest` 190 项通过、0 失败，1 条依赖弃用警告。下面带日期的条目是各阶段当时的记录，数字以当时为准。
+# Commerce Ledger：商品、库存与订单后端
 
-> **2026-11-11 恢复保护：** verify / backup / restore 现在核对当前版本完整应用结构，拒绝缺失或失效的历史保护触发器、被削弱的表约束及未识别的应用结构。181 项 SQLite 测试通过（本次新增 28 项），业务、迁移、恢复演示和 localhost HTTP 检查通过。严格结构匹配的兼容性限制及复现方法见 [第 20 章](docs/20-recovery-schema-contract.md)。PostgreSQL 仍未实测。
+一个用 Python + FastAPI + SQLite 写的小型电商后端，用来学关系数据库和后端业务。功能不多，重点放在"数据不能错"：最后一件商品被 20 个人同时抢、网络超时后客户端重试、取消订单要退库存，库存和流水都必须对得上；数据库坏了，要能用经过验证的备份恢复。
 
-> **2026-11-08 分支阶段交付：** 新增订单与 SALE/CANCEL 流水逐项核对，防止总数相等掩盖错误关联，并阻止异常备份/恢复文件发布。当时 SQLite 153 项通过（新增 49 项），与 requirements.txt 固定版本一致。完整说明见 [第 18 章](docs/18-ledger-semantics.md)。
+所有商品和库存都是合成数据，金额统一用人民币分（整数）。
 
-> **2026-11-06 修复记录（已纳入本次阶段提交）：** 基于 PR #1 的 2a1bc4c，104 项 SQLite 测试全部通过，含 37 项新增回归。修正整数越界 500，增加整单取消回滚和并发覆盖。以下保留原 PR 基线说明；当前验证与边界见 [第 17 章](docs/17-cloud-validation.md)。
+**当前状态：** 190 项测试全部通过（2026-12-10 复跑），4 个演示脚本都能跑通。只在 SQLite 上实测过，PostgreSQL 还没有。
 
-# Commerce Ledger：商品、库存与订单管理后端（学习原型）
+## 这个项目解决了什么
 
-这是新建的独立项目，适合学习关系数据库和后端业务。按用户确认使用 Python/FastAPI，SQLite 为第一阶段本地数据库；业务规则、SQL 设计和测试场景可迁移至 PostgreSQL。没有连接真实店铺、支付、客户数据或原有项目。
+| 问题 | 做法 | 在哪里 |
+| --- | --- | --- |
+| 20 人同时买最后一件 | `BEGIN IMMEDIATE` 拿写锁，用带条件的 UPDATE 扣库存，按受影响行数判断成没成功 | [app/db.py](app/db.py)、[app/service.py](app/service.py) 的 `place_order` |
+| 多商品订单只成功一半 | 整单在一个事务里：任何一件缺货，整单回滚 | 同上 |
+| 超时后客户端重试 | 每单带 `request_key`。同键同内容返回原订单，同键不同内容返回 409，不会重复扣库存 | `orders.request_key` 唯一约束 + 请求内容哈希 |
+| 取消订单重复退库存 | 只有 PLACED 能转出；并发取消时只退一次，并追加一条返还流水 | `transition_order` |
+| 有人改了历史账目 | 数据库触发器禁止改写订单明细和库存流水（DB v2） | [app/migrations/002_history_guards.sql](app/migrations/002_history_guards.sql) |
+| 库存和流水还对不对 | `GET /integrity` 在只读事务里逐项核对库存、流水和订单金额 | [docs/08](docs/08-reconciliation-learning.md) |
+| 数据库文件坏了 | 备份先经过结构、外键和业务核对才发布；恢复只写到新文件，不覆盖原库 | [app/recovery.py](app/recovery.py)、[docs/13](docs/13-backup-and-recovery.md) |
+| 付款前先占住库存 | 限时预留、模拟付款、超时批量释放（DB v3） | [app/reservations.py](app/reservations.py)、[docs/13-reservation-stage](docs/13-reservation-stage.md) |
 
-参考酒店项目的“资源管理→占用资源→完成业务→报表”思路，独立编写代码，没有复制参考代码、图片、SQL 数据或报告。演示商品和库存全部为**模拟数据**。金额统一为人民币分。
-
-**原 PR 基线验证（67 项）；当前共 190 项 SQLite 测试通过（2026-12-10 复跑，含 11-20 新增的库存预留与模拟支付，见[预留阶段](docs/13-reservation-stage.md)）：服务层与 HTTP 层各验证 20 人争抢最后一件，新增可验证备份与恢复演练。** [基础验证记录](docs/05-verification.md) · [基线发布复验](docs/12-publication-verification.md) · [恢复阶段验证](docs/14-recovery-verification.md)
-
-项目仓库：[simonshi-stu/commerce-ledger](https://github.com/simonshi-stu/commerce-ledger)。
-
-## 架构：一次请求经过什么
+## 架构
 
 ~~~mermaid
 flowchart LR
     U[Swagger 或 HTTP 客户端] --> A[FastAPI 路由与 API Key]
-    A --> V[Pydantic 输入验证]
-    V --> S[业务服务：下单/取消/履约]
-    S --> T[独立连接与整单事务]
-    T --> D[(SQLite 关系数据库)]
-    D --> P[商品与可售库存]
+    A --> V[Pydantic 输入校验]
+    V --> S[业务服务：下单 / 取消 / 履约 / 预留]
+    S --> T[独立连接 + 整单事务]
+    T --> D[(SQLite)]
+    D --> P[商品与库存]
     D --> O[订单与价格快照]
-    D --> M[不可经 API 修改的库存流水]
+    D --> M[只能追加的库存流水]
 ~~~
-
-对应代码顺序：app/main.py → app/schemas.py → app/service.py → app/db.py → app/schema.sql。下单逻辑集中在 place_order，取消与履约集中在 transition_order；先沿这条路径读，不必从头背所有代码。
-
-## 数据关系与状态
 
 ~~~mermaid
 erDiagram
@@ -40,120 +39,136 @@ erDiagram
     PRODUCTS ||--o{ ORDER_ITEMS : included
     ORDERS ||--|{ ORDER_ITEMS : contains
     PRODUCTS ||--o{ STOCK_MOVEMENTS : audited
+    PRODUCTS ||--o{ STOCK_RESERVATIONS : held
+    STOCK_RESERVATIONS ||--o{ SIMULATED_PAYMENT_RECEIPTS : receipts
+    STOCK_RESERVATIONS |o--o| ORDERS : "paid into"
 ~~~
 
 ~~~mermaid
 stateDiagram-v2
-    [*] --> PLACED: 原子扣可售库存并创建订单
+    [*] --> PLACED: 原子扣库存并创建订单
     PLACED --> CANCELLED: 返还库存一次
-    PLACED --> FULFILLED: 模拟确认履约
+    PLACED --> FULFILLED: 确认履约
     CANCELLED --> [*]
     FULFILLED --> [*]
 ~~~
 
-多商品必须全部有货才提交；同一幂等键重试不重复扣库存；取消只从 PLACED 转出。[事务细节与接口表](docs/02-design.md) · [跟着写请求与面试问答](docs/03-learning.md)
+读代码建议按请求经过的顺序：`app/main.py` → `app/schemas.py` → `app/service.py` → `app/db.py` → `app/schema.sql`。
 
-## 从哪里开始
+## 快速开始
 
-1. 阅读 [参考项目拆解](docs/01-reference-review.md)，先理解原项目的真实架构。
-2. 阅读 [数据库与业务设计](docs/02-design.md)，把酒店业务映射到商品与订单。
-3. 按 [分步骤学习](docs/03-learning.md) 跑一个闭环，再逐个理解函数。
-4. 看 [数据来源与后续阶段](docs/04-data-and-roadmap.md)，区分已实现和计划。
-5. 按 [从零编写顺序读代码](docs/06-code-walkthrough.md)，理解每层为什么这样写；[离线 OpenAPI](docs/openapi.json) 便于检查接口定义。
-6. 阅读 [阶段交付与准确限制](docs/07-stage-delivery.md)，查看 Git 阶段边界、待上传状态与 PostgreSQL 阻塞。
-7. 跟着 [只读核对与快照教程](docs/08-reconciliation-learning.md) 检查库存流水和订单金额，理解为什么多个查询需要一致快照。
-8. 阅读 [凭据与权限边界](docs/09-security-boundaries.md)，再沿 [下单请求代码地图](docs/10-order-code-map.md) 追踪路由、验证、事务与测试。
-9. 阅读 [版本迁移与最小本地运行](docs/11-migrations-and-local-running.md)，真实演示旧库升级、备份、失败回滚与数据库历史约束。
-10. 跟着 [备份与恢复教程](docs/13-backup-and-recovery.md)，验证 WAL 快照、恢复后的订单/库存/幂等和拒绝覆盖。
-11. 使用 [完整面试讲解与自测](docs/15-interview-guide.md)，按业务、架构、数据库、并发、取舍、证据和局限逐步准备，并如实说明 AI 辅助开发。
+需要 Python 3.10 或更新版本。
 
-## 本地运行（Windows PowerShell，Python 3.10+）
-
-在本项目目录打开终端。首次克隆或换机器时执行：
+Windows PowerShell：
 
 ~~~powershell
 py -3.10 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m scripts.demo          # 一条命令看完整流程，用临时数据库
+.\.venv\Scripts\python.exe -m pytest -q             # 190 项测试
 ~~~
 
-如果 py 不可用，把它换成实际 python.exe 路径。本次验证使用 Python 3.10.4；运行时请使用本机解释器或项目 .venv 中的 python.exe。
+macOS / Linux：
 
-无需激活环境，不受 PowerShell 脚本执行策略影响：
+~~~bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python -m scripts.demo
+.venv/bin/python -m pytest -q
+~~~
+
+`scripts.demo` 会在临时数据库里依次演示：买下最后一件、第二次购买被拒、取消后库存返还、对账通过、只读凭据不能下单。它不会动 `data/commerce.db`。
+
+### 启动服务
 
 ~~~powershell
-.\.venv\Scripts\python.exe -m app.migrate --apply
-.\.venv\Scripts\python.exe -m app.seed
+.\.venv\Scripts\python.exe -m app.migrate --apply    # 建库或升级到最新版本，升级前会自动备份
+.\.venv\Scripts\python.exe -m app.seed               # 写入 5 个合成商品，可重复执行
 $env:COMMERCE_API_KEY = "local-learning-key-change-me"
 .\.venv\Scripts\python.exe -m uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8018 --no-access-log
 ~~~
 
-默认数据库：data/commerce.db。可通过 COMMERCE_DB 设置独立文件路径。种子脚本可重复执行，不补回已卖出的库存，也不修改已有 SKU。服务不自动灌入种子。
+打开 <http://127.0.0.1:8018/docs>，点 Authorize 填入 API Key 就能在页面里调接口。
 
-浏览器访问 http://127.0.0.1:8018/docs，点击 Authorize 填写 API Key，后续请求自动携带 X-API-Key。当前为本地单商家教学密钥，没有多用户权限隔离或真实支付。
+| 环境变量 | 作用 |
+| --- | --- |
+| `COMMERCE_API_KEY` | 必填。管理凭据，没有默认值 |
+| `COMMERCE_READ_API_KEY` | 可选。只读凭据，写操作会返回 403，不能和管理凭据相同 |
+| `COMMERCE_DB` | 可选。数据库文件路径，默认 `data/commerce.db` |
 
-## 一条命令看完整演示
+### 其他演示脚本
 
-~~~powershell
-.\.venv\Scripts\python.exe -m scripts.demo
-~~~
+| 命令 | 演示内容 |
+| --- | --- |
+| `python -m scripts.smoke_http` | 用随机端口真实启动服务，检查健康检查、文档、增删改查、鉴权、对账、预留和付款 |
+| `python -m scripts.migration_demo` | 旧库从 v1 升级到 v3：数据保留、备份可读、终态订单不能改、重复执行安全 |
+| `python -m scripts.recovery_demo` | 备份 → 原库继续变化 → 恢复到新文件 → 重试不重复扣库存 → 拒绝覆盖原库 |
+| `python -m app.recovery backup / verify / restore` | 手动备份、校验和恢复，参数见 [docs/13](docs/13-backup-and-recovery.md) |
 
-演示使用独立临时数据库，模拟购买最后一件礼盒、第二次购买被拒绝、取消后库存返还，不影响 data/commerce.db。
+## 接口
 
-## 自动测试
+| 方法与路径 | 作用 |
+| --- | --- |
+| `GET /health` | 健康检查 |
+| `POST /products`、`GET /products`、`GET/PUT/DELETE /products/{id}` | 商品管理 |
+| `POST /products/{id}/stock-adjustments` | 调整库存，同时写一条流水 |
+| `GET /products/{id}/movements` | 查库存流水 |
+| `POST /orders`、`GET /orders`、`GET /orders/{id}` | 下单（带 `request_key`）与查询 |
+| `POST /orders/{id}/cancel`、`POST /orders/{id}/fulfill` | 取消（退库存）或履约 |
+| `POST /reservations`、`GET /reservations/{id}` | 限时预留库存 |
+| `POST /reservations/{id}/simulated-payment` | 模拟付款，把预留转成订单 |
+| `POST /reservations/expire` | 批量释放已超时的预留 |
+| `GET /integrity` | 只读对账：库存与流水、订单总额与明细 |
 
-~~~powershell
-.\.venv\Scripts\python.exe -m pytest -q
-~~~
+每个响应都带服务器生成的 `X-Request-ID`。错误日志不记录请求体、凭据和异常原文。完整定义见 [docs/openapi.json](docs/openapi.json)。
 
-测试使用 pytest 临时文件数据库，覆盖 API、数据库约束、事务回滚、20 个并发连接争抢最后一件、重复下单和并发取消。测试结果和范围见 [验证记录](docs/05-verification.md)。
+## 目录
 
-## 目录与职责
+| 位置 | 内容 |
+| --- | --- |
+| `app/main.py` | 路由、鉴权、错误映射 |
+| `app/schemas.py` | 输入校验：类型、范围、重复商品 |
+| `app/service.py` | 下单、取消、履约、库存调整和事务边界 |
+| `app/reservations.py` | 限时预留、模拟付款、超时释放 |
+| `app/db.py` | 每个请求独立连接、开启外键、`BEGIN IMMEDIATE`、提交与回滚 |
+| `app/schema.sql`、`app/migrations/` | 表结构（v1）和后续迁移（v2 历史保护、v3 预留） |
+| `app/migrate.py`、`app/recovery.py` | 迁移、备份、校验和恢复的命令行工具 |
+| `tests/` | 8 个测试文件：业务与 HTTP、边界与原子性、并发、对账、恢复、预留 |
+| `scripts/` | 4 个演示脚本 |
+| `docs/` | 中文教程和每个阶段的验证记录 |
 
-| 位置 | 职责 |
-|---|---|
-| app/main.py | HTTP 路由、鉴权、错误映射、生命周期 |
-| app/schemas.py | 输入类型、范围、重复商品等验证 |
-| app/service.py | 下单、取消、库存调整与事务边界 |
-| app/db.py | 独立连接、外键开启、BEGIN IMMEDIATE、提交/回滚 |
-| app/schema.sql | 5 张表、外键、唯一键、CHECK、索引 |
-| app/seed.py | 5 个合成商品与可重复种子 |
-| app/recovery.py | 只读验证、备份和恢复到新文件的 CLI |
-| tests/test_backend.py | 业务/HTTP/并发测试 |
-| tests/test_recovery.py | WAL、恢复语义、异常和拒绝覆盖测试 |
-| scripts/demo.py | 临时数据库端到端演示 |
-| docs/ | 中文拆解、教学与证据 |
+## 文档导读
 
-本仓库提供教学源码与合成测试；没有部署、付费服务或修改原四项目。SQLite 的正确性演示不能表述为 MySQL/PostgreSQL 性能或生产并发能力。
+**按顺序学**
 
-数据库版本 1 由 app/schema.sql 创建，版本 2 在 app/migrations/002_history_guards.sql 增加历史保护触发器，版本 3 新增限时库存预留和模拟付款凭据。已有旧库必须先停止服务并执行 python -m app.migrate --apply，命令会备份后升级；未知更高版本拒绝启动。详见第 11 章。
+1. [数据库与业务设计](docs/02-design.md)：表、约束、事务边界、接口表
+2. [分步骤学习](docs/03-learning.md)：跟着发请求，跑通一个完整流程
+3. [从零写一遍的顺序](docs/06-code-walkthrough.md)：每一层为什么这样写
+4. [下单请求代码地图](docs/10-order-code-map.md)：一次下单从路由走到测试
 
-## 独立验证真实 HTTP
+**一致性与安全**
 
-~~~powershell
-.\.venv\Scripts\python.exe -m scripts.smoke_http
-~~~
+- [只读核对与快照](docs/08-reconciliation-learning.md)：为什么多个查询要在同一个快照里
+- [订单流水语义核对](docs/18-ledger-semantics.md)：总数相等为什么还不够
+- [凭据与权限边界](docs/09-security-boundaries.md)
 
-该脚本使用随机本地端口和临时数据库，启动 uvicorn，验证健康检查、Swagger、OpenAPI、商品写入/读取和鉴权，结束后关闭进程。
+**迁移、备份与恢复**
 
+- [版本迁移与本地运行](docs/11-migrations-and-local-running.md)
+- [备份与恢复到新文件](docs/13-backup-and-recovery.md)
+- [恢复时也要保护下一次写入](docs/20-recovery-schema-contract.md)
+- [限时预留与模拟付款](docs/13-reservation-stage.md)
 
-## 数据一致性核对（自 API 0.3.0）
+**验证记录**（各阶段当时的结果）：[05](docs/05-verification.md) · [12](docs/12-publication-verification.md) · [14](docs/14-recovery-verification.md) · [17](docs/17-cloud-validation.md) · [19](docs/19-stage-publication.md)；变更历史见 [CHANGELOG.md](CHANGELOG.md)。
 
-GET /integrity 在只读事务里核对库存与流水、订单总额与明细合计。异常计数完整，明细限量返回；不自动覆盖账目，不代表全部业务正确。详见第 08 章教程。当前仍是 SQLite 本地实现，PostgreSQL 未实现或实测。
+**其他**：[参考项目拆解](docs/01-reference-review.md) · [数据来源与后续计划](docs/04-data-and-roadmap.md) · [面试讲解与自测](docs/15-interview-guide.md)
 
-## 权限与故障边界（API 0.4.0）
+## 边界
 
-COMMERCE_API_KEY 为必填管理凭据；可选 COMMERCE_READ_API_KEY 只能读取，写操作返回 403。两个值不能相同，没有默认有效凭据；这不是账号密码、多租户或完整 RBAC。每个响应带服务器生成的 X-Request-ID；应用故障日志不记录请求体、凭据、查询串或异常原文。
+- 只在 SQLite 上验证过。SQLite 上的正确性不代表 MySQL/PostgreSQL 的并发表现，也不代表生产性能。
+- API Key 是单商家的教学用凭据，不是账号体系、多租户或完整的权限控制。
+- 付款是模拟的，没有接入支付网关；没有部署到线上，也没有做生产级灾备。
 
-新增故障测试覆盖提交前整单回滚，以及提交后响应失败时原幂等键重试不重复扣库存。源码发布目标为用户自己的 commerce-ledger 仓库，PostgreSQL 未实施或实测。教学与安全边界见第 09、10 章。
+## 参考与说明
 
-## 真实旧库升级演示（API 0.5.0 / DB v2）
-
-运行 python -m scripts.migration_demo，在临时旧库验证 v1 到 v2 升级、数据保留、备份可读、终态保护和重复执行。数据库现在拒绝改写历史明细与库存流水；正常取消追加返还流水。当前没有 PostgreSQL 实现或实测；本次源码发布不包含运行数据库。
-
-## 可验证备份与恢复演练（第二阶段 / DB v2）
-
-运行 `python -m scripts.recovery_demo`，在临时合成库完成备份、原库继续变化、恢复到新文件、幂等重试和拒绝覆盖演练。手动操作使用 `python -m app.recovery backup|verify|restore`；参数、失败排查与面试讲解见 [第 13 章](docs/13-backup-and-recovery.md)。备份通过结构、外键和业务核对后才发布；没有生产灾备、PostgreSQL 或 Docker 实测。
-
-## 实验：限时库存预留与模拟付款
-
-在原有直接下单 API 之外，新增单品限时预留、模拟付款、批量超时释放和对账验证。现有 SQLite 文件需先备份升级到 v3；不是支付网关集成。接口与云端验证见 [阶段说明](docs/13-reservation-stage.md)。
+业务流程参考了开源项目 [ranxi2001/Hotel-information-management-system](https://github.com/ranxi2001/Hotel-information-management-system)（MIT）的"资源管理 → 占用资源 → 完成业务 → 报表"思路，从酒店场景改成了电商场景。代码、SQL 和数据都是独立编写的，拆解过程见 [docs/01](docs/01-reference-review.md)。开发中使用了 AI 辅助，设计取舍和验证过程都记录在 `docs/` 里。
